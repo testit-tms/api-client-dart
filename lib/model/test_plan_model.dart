@@ -29,6 +29,8 @@ class TestPlanModel {
     this.lockedDate,
     this.lockedById,
     this.tags = const [],
+    this.url,
+    this.bindDefectsToExternalIssueEnabled,
     this.startDate,
     this.endDate,
     this.description,
@@ -72,6 +74,11 @@ class TestPlanModel {
 
   List<TagModel>? tags;
 
+  String? url;
+
+  /// Null does not change the setting, false disables the linking
+  bool? bindDefectsToExternalIssueEnabled;
+
   /// Used for analytics
   DateTime? startDate;
 
@@ -104,6 +111,8 @@ class TestPlanModel {
     other.lockedDate == lockedDate &&
     other.lockedById == lockedById &&
     _deepEquality.equals(other.tags, tags) &&
+    other.url == url &&
+    other.bindDefectsToExternalIssueEnabled == bindDefectsToExternalIssueEnabled &&
     other.startDate == startDate &&
     other.endDate == endDate &&
     other.description == description &&
@@ -130,6 +139,8 @@ class TestPlanModel {
     (lockedDate == null ? 0 : lockedDate!.hashCode) +
     (lockedById == null ? 0 : lockedById!.hashCode) +
     (tags == null ? 0 : tags!.hashCode) +
+    (url == null ? 0 : url!.hashCode) +
+    (bindDefectsToExternalIssueEnabled == null ? 0 : bindDefectsToExternalIssueEnabled!.hashCode) +
     (startDate == null ? 0 : startDate!.hashCode) +
     (endDate == null ? 0 : endDate!.hashCode) +
     (description == null ? 0 : description!.hashCode) +
@@ -138,7 +149,7 @@ class TestPlanModel {
     (hasAutomaticDurationTimer == null ? 0 : hasAutomaticDurationTimer!.hashCode);
 
   @override
-  String toString() => 'TestPlanModel[status=$status, createdById=$createdById, globalId=$globalId, isDeleted=$isDeleted, id=$id, name=$name, projectId=$projectId, attributes=$attributes, startedOn=$startedOn, completedOn=$completedOn, createdDate=$createdDate, modifiedDate=$modifiedDate, modifiedById=$modifiedById, lockedDate=$lockedDate, lockedById=$lockedById, tags=$tags, startDate=$startDate, endDate=$endDate, description=$description, build=$build, productName=$productName, hasAutomaticDurationTimer=$hasAutomaticDurationTimer]';
+  String toString() => 'TestPlanModel[status=$status, createdById=$createdById, globalId=$globalId, isDeleted=$isDeleted, id=$id, name=$name, projectId=$projectId, attributes=$attributes, startedOn=$startedOn, completedOn=$completedOn, createdDate=$createdDate, modifiedDate=$modifiedDate, modifiedById=$modifiedById, lockedDate=$lockedDate, lockedById=$lockedById, tags=$tags, url=$url, bindDefectsToExternalIssueEnabled=$bindDefectsToExternalIssueEnabled, startDate=$startDate, endDate=$endDate, description=$description, build=$build, productName=$productName, hasAutomaticDurationTimer=$hasAutomaticDurationTimer]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
@@ -189,6 +200,16 @@ class TestPlanModel {
       json[r'tags'] = this.tags;
     } else {
       json[r'tags'] = null;
+    }
+    if (this.url != null) {
+      json[r'url'] = this.url;
+    } else {
+      json[r'url'] = null;
+    }
+    if (this.bindDefectsToExternalIssueEnabled != null) {
+      json[r'bindDefectsToExternalIssueEnabled'] = this.bindDefectsToExternalIssueEnabled;
+    } else {
+      json[r'bindDefectsToExternalIssueEnabled'] = null;
     }
     if (this.startDate != null) {
       json[r'startDate'] = this.startDate!.toUtc().toIso8601String();
@@ -258,6 +279,8 @@ class TestPlanModel {
         lockedDate: mapDateTime(json, r'lockedDate', r''),
         lockedById: mapValueOfType<String>(json, r'lockedById'),
         tags: TagModel.listFromJson(json[r'tags']),
+        url: mapValueOfType<String>(json, r'url'),
+        bindDefectsToExternalIssueEnabled: mapValueOfType<bool>(json, r'bindDefectsToExternalIssueEnabled'),
         startDate: mapDateTime(json, r'startDate', r''),
         endDate: mapDateTime(json, r'endDate', r''),
         description: mapValueOfType<String>(json, r'description'),

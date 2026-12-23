@@ -39,12 +39,16 @@ class WorkItemModel {
     this.links = const [],
     required this.name,
     this.autoTests = const [],
+    this.relatedWorkItems = const [],
     this.attachments = const [],
     this.sectionPreconditionSteps = const [],
     this.sectionPostconditionSteps = const [],
     this.iterations = const [],
     this.modifiedDate,
     this.modifiedById,
+    this.externalId,
+    this.namespace,
+    this.mustBeApproved,
     this.description,
   });
 
@@ -105,6 +109,8 @@ class WorkItemModel {
 
   List<AutoTestModel>? autoTests;
 
+  List<RelatedTestCaseResult>? relatedWorkItems;
+
   List<AttachmentModel>? attachments;
 
   List<StepModel>? sectionPreconditionSteps;
@@ -116,6 +122,12 @@ class WorkItemModel {
   DateTime? modifiedDate;
 
   String? modifiedById;
+
+  String? externalId;
+
+  String? namespace;
+
+  bool? mustBeApproved;
 
   String? description;
 
@@ -147,12 +159,16 @@ class WorkItemModel {
     _deepEquality.equals(other.links, links) &&
     other.name == name &&
     _deepEquality.equals(other.autoTests, autoTests) &&
+    _deepEquality.equals(other.relatedWorkItems, relatedWorkItems) &&
     _deepEquality.equals(other.attachments, attachments) &&
     _deepEquality.equals(other.sectionPreconditionSteps, sectionPreconditionSteps) &&
     _deepEquality.equals(other.sectionPostconditionSteps, sectionPostconditionSteps) &&
     _deepEquality.equals(other.iterations, iterations) &&
     other.modifiedDate == modifiedDate &&
     other.modifiedById == modifiedById &&
+    other.externalId == externalId &&
+    other.namespace == namespace &&
+    other.mustBeApproved == mustBeApproved &&
     other.description == description;
 
   @override
@@ -184,16 +200,20 @@ class WorkItemModel {
     (links.hashCode) +
     (name.hashCode) +
     (autoTests == null ? 0 : autoTests!.hashCode) +
+    (relatedWorkItems == null ? 0 : relatedWorkItems!.hashCode) +
     (attachments == null ? 0 : attachments!.hashCode) +
     (sectionPreconditionSteps == null ? 0 : sectionPreconditionSteps!.hashCode) +
     (sectionPostconditionSteps == null ? 0 : sectionPostconditionSteps!.hashCode) +
     (iterations == null ? 0 : iterations!.hashCode) +
     (modifiedDate == null ? 0 : modifiedDate!.hashCode) +
     (modifiedById == null ? 0 : modifiedById!.hashCode) +
+    (externalId == null ? 0 : externalId!.hashCode) +
+    (namespace == null ? 0 : namespace!.hashCode) +
+    (mustBeApproved == null ? 0 : mustBeApproved!.hashCode) +
     (description == null ? 0 : description!.hashCode);
 
   @override
-  String toString() => 'WorkItemModel[versionId=$versionId, medianDuration=$medianDuration, isDeleted=$isDeleted, projectId=$projectId, entityTypeName=$entityTypeName, isAutomated=$isAutomated, versionNumber=$versionNumber, externalIssues=$externalIssues, parameters=$parameters, createdDate=$createdDate, createdById=$createdById, globalId=$globalId, id=$id, sectionId=$sectionId, state=$state, priority=$priority, sourceType=$sourceType, steps=$steps, preconditionSteps=$preconditionSteps, postconditionSteps=$postconditionSteps, duration=$duration, attributes=$attributes, tags=$tags, links=$links, name=$name, autoTests=$autoTests, attachments=$attachments, sectionPreconditionSteps=$sectionPreconditionSteps, sectionPostconditionSteps=$sectionPostconditionSteps, iterations=$iterations, modifiedDate=$modifiedDate, modifiedById=$modifiedById, description=$description]';
+  String toString() => 'WorkItemModel[versionId=$versionId, medianDuration=$medianDuration, isDeleted=$isDeleted, projectId=$projectId, entityTypeName=$entityTypeName, isAutomated=$isAutomated, versionNumber=$versionNumber, externalIssues=$externalIssues, parameters=$parameters, createdDate=$createdDate, createdById=$createdById, globalId=$globalId, id=$id, sectionId=$sectionId, state=$state, priority=$priority, sourceType=$sourceType, steps=$steps, preconditionSteps=$preconditionSteps, postconditionSteps=$postconditionSteps, duration=$duration, attributes=$attributes, tags=$tags, links=$links, name=$name, autoTests=$autoTests, relatedWorkItems=$relatedWorkItems, attachments=$attachments, sectionPreconditionSteps=$sectionPreconditionSteps, sectionPostconditionSteps=$sectionPostconditionSteps, iterations=$iterations, modifiedDate=$modifiedDate, modifiedById=$modifiedById, externalId=$externalId, namespace=$namespace, mustBeApproved=$mustBeApproved, description=$description]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
@@ -227,6 +247,11 @@ class WorkItemModel {
     } else {
       json[r'autoTests'] = null;
     }
+    if (this.relatedWorkItems != null) {
+      json[r'relatedWorkItems'] = this.relatedWorkItems;
+    } else {
+      json[r'relatedWorkItems'] = null;
+    }
     if (this.attachments != null) {
       json[r'attachments'] = this.attachments;
     } else {
@@ -256,6 +281,21 @@ class WorkItemModel {
       json[r'modifiedById'] = this.modifiedById;
     } else {
       json[r'modifiedById'] = null;
+    }
+    if (this.externalId != null) {
+      json[r'externalId'] = this.externalId;
+    } else {
+      json[r'externalId'] = null;
+    }
+    if (this.namespace != null) {
+      json[r'namespace'] = this.namespace;
+    } else {
+      json[r'namespace'] = null;
+    }
+    if (this.mustBeApproved != null) {
+      json[r'mustBeApproved'] = this.mustBeApproved;
+    } else {
+      json[r'mustBeApproved'] = null;
     }
     if (this.description != null) {
       json[r'description'] = this.description;
@@ -310,12 +350,16 @@ class WorkItemModel {
         links: LinkModel.listFromJson(json[r'links']),
         name: mapValueOfType<String>(json, r'name')!,
         autoTests: AutoTestModel.listFromJson(json[r'autoTests']),
+        relatedWorkItems: RelatedTestCaseResult.listFromJson(json[r'relatedWorkItems']),
         attachments: AttachmentModel.listFromJson(json[r'attachments']),
         sectionPreconditionSteps: StepModel.listFromJson(json[r'sectionPreconditionSteps']),
         sectionPostconditionSteps: StepModel.listFromJson(json[r'sectionPostconditionSteps']),
         iterations: IterationModel.listFromJson(json[r'iterations']),
         modifiedDate: mapDateTime(json, r'modifiedDate', r''),
         modifiedById: mapValueOfType<String>(json, r'modifiedById'),
+        externalId: mapValueOfType<String>(json, r'externalId'),
+        namespace: mapValueOfType<String>(json, r'namespace'),
+        mustBeApproved: mapValueOfType<bool>(json, r'mustBeApproved'),
         description: mapValueOfType<String>(json, r'description'),
       );
     }

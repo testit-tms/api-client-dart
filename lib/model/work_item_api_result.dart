@@ -36,6 +36,7 @@ class WorkItemApiResult {
     this.postconditionSteps = const [],
     this.iterations = const [],
     this.autoTests = const [],
+    this.relatedWorkItems = const [],
     this.attachments = const [],
     this.links = const [],
     this.externalIssues = const [],
@@ -44,8 +45,12 @@ class WorkItemApiResult {
     required this.createdById,
     required this.isDeleted,
     this.description,
+    this.mustBeApproved,
+    this.externalId,
+    this.layer,
     this.modifiedDate,
     this.modifiedById,
+    this.namespace,
   });
 
   /// Unique identifier of the work item
@@ -116,6 +121,9 @@ class WorkItemApiResult {
   /// Automated tests associated with the work item
   List<AutoTestModel> autoTests;
 
+  /// Set of related test cases linked to the work item. If the current work item is manual test case, the field contains related auto test cases. If the current work item is auto test case, the field contains related manual test cases.
+  List<RelatedTestCaseApiModel> relatedWorkItems;
+
   /// Files attached to the work item
   List<AttachmentModel> attachments;
 
@@ -140,11 +148,23 @@ class WorkItemApiResult {
   /// Description of the work item
   String? description;
 
+  /// Indicates whether the work item has related manual tests with changes awaiting approval. Computed for auto test cases only; null for other work item types.
+  bool? mustBeApproved;
+
+  /// External identifier of the work item from external systems
+  String? externalId;
+
+  /// Test pyramid layer of the work item
+  WorkItemLayerApiResult? layer;
+
   /// Modification date of the work item
   DateTime? modifiedDate;
 
   /// Unique identifier of the work item modifier
   String? modifiedById;
+
+  /// Full namespace of the work item
+  String? namespace;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is WorkItemApiResult &&
@@ -171,6 +191,7 @@ class WorkItemApiResult {
     _deepEquality.equals(other.postconditionSteps, postconditionSteps) &&
     _deepEquality.equals(other.iterations, iterations) &&
     _deepEquality.equals(other.autoTests, autoTests) &&
+    _deepEquality.equals(other.relatedWorkItems, relatedWorkItems) &&
     _deepEquality.equals(other.attachments, attachments) &&
     _deepEquality.equals(other.links, links) &&
     _deepEquality.equals(other.externalIssues, externalIssues) &&
@@ -179,8 +200,12 @@ class WorkItemApiResult {
     other.createdById == createdById &&
     other.isDeleted == isDeleted &&
     other.description == description &&
+    other.mustBeApproved == mustBeApproved &&
+    other.externalId == externalId &&
+    other.layer == layer &&
     other.modifiedDate == modifiedDate &&
-    other.modifiedById == modifiedById;
+    other.modifiedById == modifiedById &&
+    other.namespace == namespace;
 
   @override
   int get hashCode =>
@@ -208,6 +233,7 @@ class WorkItemApiResult {
     (postconditionSteps.hashCode) +
     (iterations.hashCode) +
     (autoTests.hashCode) +
+    (relatedWorkItems.hashCode) +
     (attachments.hashCode) +
     (links.hashCode) +
     (externalIssues.hashCode) +
@@ -216,11 +242,15 @@ class WorkItemApiResult {
     (createdById.hashCode) +
     (isDeleted.hashCode) +
     (description == null ? 0 : description!.hashCode) +
+    (mustBeApproved == null ? 0 : mustBeApproved!.hashCode) +
+    (externalId == null ? 0 : externalId!.hashCode) +
+    (layer == null ? 0 : layer!.hashCode) +
     (modifiedDate == null ? 0 : modifiedDate!.hashCode) +
-    (modifiedById == null ? 0 : modifiedById!.hashCode);
+    (modifiedById == null ? 0 : modifiedById!.hashCode) +
+    (namespace == null ? 0 : namespace!.hashCode);
 
   @override
-  String toString() => 'WorkItemApiResult[id=$id, globalId=$globalId, versionId=$versionId, versionNumber=$versionNumber, projectId=$projectId, sectionId=$sectionId, name=$name, sourceType=$sourceType, entityTypeName=$entityTypeName, duration=$duration, medianDuration=$medianDuration, state=$state, priority=$priority, isAutomated=$isAutomated, attributes=$attributes, tags=$tags, sectionPreconditionSteps=$sectionPreconditionSteps, sectionPostconditionSteps=$sectionPostconditionSteps, preconditionSteps=$preconditionSteps, steps=$steps, postconditionSteps=$postconditionSteps, iterations=$iterations, autoTests=$autoTests, attachments=$attachments, links=$links, externalIssues=$externalIssues, parameters=$parameters, createdDate=$createdDate, createdById=$createdById, isDeleted=$isDeleted, description=$description, modifiedDate=$modifiedDate, modifiedById=$modifiedById]';
+  String toString() => 'WorkItemApiResult[id=$id, globalId=$globalId, versionId=$versionId, versionNumber=$versionNumber, projectId=$projectId, sectionId=$sectionId, name=$name, sourceType=$sourceType, entityTypeName=$entityTypeName, duration=$duration, medianDuration=$medianDuration, state=$state, priority=$priority, isAutomated=$isAutomated, attributes=$attributes, tags=$tags, sectionPreconditionSteps=$sectionPreconditionSteps, sectionPostconditionSteps=$sectionPostconditionSteps, preconditionSteps=$preconditionSteps, steps=$steps, postconditionSteps=$postconditionSteps, iterations=$iterations, autoTests=$autoTests, relatedWorkItems=$relatedWorkItems, attachments=$attachments, links=$links, externalIssues=$externalIssues, parameters=$parameters, createdDate=$createdDate, createdById=$createdById, isDeleted=$isDeleted, description=$description, mustBeApproved=$mustBeApproved, externalId=$externalId, layer=$layer, modifiedDate=$modifiedDate, modifiedById=$modifiedById, namespace=$namespace]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
@@ -247,6 +277,7 @@ class WorkItemApiResult {
       json[r'postconditionSteps'] = this.postconditionSteps;
       json[r'iterations'] = this.iterations;
       json[r'autoTests'] = this.autoTests;
+      json[r'relatedWorkItems'] = this.relatedWorkItems;
       json[r'attachments'] = this.attachments;
       json[r'links'] = this.links;
       json[r'externalIssues'] = this.externalIssues;
@@ -259,6 +290,21 @@ class WorkItemApiResult {
     } else {
       json[r'description'] = null;
     }
+    if (this.mustBeApproved != null) {
+      json[r'mustBeApproved'] = this.mustBeApproved;
+    } else {
+      json[r'mustBeApproved'] = null;
+    }
+    if (this.externalId != null) {
+      json[r'externalId'] = this.externalId;
+    } else {
+      json[r'externalId'] = null;
+    }
+    if (this.layer != null) {
+      json[r'layer'] = this.layer;
+    } else {
+      json[r'layer'] = null;
+    }
     if (this.modifiedDate != null) {
       json[r'modifiedDate'] = this.modifiedDate!.toUtc().toIso8601String();
     } else {
@@ -268,6 +314,11 @@ class WorkItemApiResult {
       json[r'modifiedById'] = this.modifiedById;
     } else {
       json[r'modifiedById'] = null;
+    }
+    if (this.namespace != null) {
+      json[r'namespace'] = this.namespace;
+    } else {
+      json[r'namespace'] = null;
     }
     return json;
   }
@@ -314,6 +365,7 @@ class WorkItemApiResult {
         postconditionSteps: StepModel.listFromJson(json[r'postconditionSteps']),
         iterations: IterationModel.listFromJson(json[r'iterations']),
         autoTests: AutoTestModel.listFromJson(json[r'autoTests']),
+        relatedWorkItems: RelatedTestCaseApiModel.listFromJson(json[r'relatedWorkItems']),
         attachments: AttachmentModel.listFromJson(json[r'attachments']),
         links: LinkModel.listFromJson(json[r'links']),
         externalIssues: ExternalIssueApiResult.listFromJson(json[r'externalIssues']),
@@ -322,8 +374,12 @@ class WorkItemApiResult {
         createdById: mapValueOfType<String>(json, r'createdById')!,
         isDeleted: mapValueOfType<bool>(json, r'isDeleted')!,
         description: mapValueOfType<String>(json, r'description'),
+        mustBeApproved: mapValueOfType<bool>(json, r'mustBeApproved'),
+        externalId: mapValueOfType<String>(json, r'externalId'),
+        layer: WorkItemLayerApiResult.fromJson(json[r'layer']),
         modifiedDate: mapDateTime(json, r'modifiedDate', r''),
         modifiedById: mapValueOfType<String>(json, r'modifiedById'),
+        namespace: mapValueOfType<String>(json, r'namespace'),
       );
     }
     return null;
@@ -394,6 +450,7 @@ class WorkItemApiResult {
     'postconditionSteps',
     'iterations',
     'autoTests',
+    'relatedWorkItems',
     'attachments',
     'links',
     'externalIssues',

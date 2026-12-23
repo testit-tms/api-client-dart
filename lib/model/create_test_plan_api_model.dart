@@ -23,6 +23,8 @@ class CreateTestPlanApiModel {
     this.build,
     this.productName,
     this.hasAutomaticDurationTimer,
+    this.url,
+    this.bindDefectsToExternalIssueEnabled,
     this.testSuite,
   });
 
@@ -56,6 +58,12 @@ class CreateTestPlanApiModel {
   /// Boolean flag defines if test plan has automatic duration timer
   bool? hasAutomaticDurationTimer;
 
+  /// Url of the task-tracker issue linked to the test plan. Null creates the test plan without a link.
+  String? url;
+
+  /// Indicates whether created defects are linked to the test plan external issue. Null leaves the existing setting unchanged; when set to true, Url must be specified as well; false disables the linking and removes the existing relation, and removes the linked issue Url too when Url is not specified.
+  bool? bindDefectsToExternalIssueEnabled;
+
   TestSuiteTestPlanApiModel? testSuite;
 
   @override
@@ -70,6 +78,8 @@ class CreateTestPlanApiModel {
     other.build == build &&
     other.productName == productName &&
     other.hasAutomaticDurationTimer == hasAutomaticDurationTimer &&
+    other.url == url &&
+    other.bindDefectsToExternalIssueEnabled == bindDefectsToExternalIssueEnabled &&
     other.testSuite == testSuite;
 
   @override
@@ -85,10 +95,12 @@ class CreateTestPlanApiModel {
     (build == null ? 0 : build!.hashCode) +
     (productName == null ? 0 : productName!.hashCode) +
     (hasAutomaticDurationTimer == null ? 0 : hasAutomaticDurationTimer!.hashCode) +
+    (url == null ? 0 : url!.hashCode) +
+    (bindDefectsToExternalIssueEnabled == null ? 0 : bindDefectsToExternalIssueEnabled!.hashCode) +
     (testSuite == null ? 0 : testSuite!.hashCode);
 
   @override
-  String toString() => 'CreateTestPlanApiModel[name=$name, projectId=$projectId, attributes=$attributes, tags=$tags, startDate=$startDate, endDate=$endDate, description=$description, build=$build, productName=$productName, hasAutomaticDurationTimer=$hasAutomaticDurationTimer, testSuite=$testSuite]';
+  String toString() => 'CreateTestPlanApiModel[name=$name, projectId=$projectId, attributes=$attributes, tags=$tags, startDate=$startDate, endDate=$endDate, description=$description, build=$build, productName=$productName, hasAutomaticDurationTimer=$hasAutomaticDurationTimer, url=$url, bindDefectsToExternalIssueEnabled=$bindDefectsToExternalIssueEnabled, testSuite=$testSuite]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
@@ -130,6 +142,16 @@ class CreateTestPlanApiModel {
     } else {
       json[r'hasAutomaticDurationTimer'] = null;
     }
+    if (this.url != null) {
+      json[r'url'] = this.url;
+    } else {
+      json[r'url'] = null;
+    }
+    if (this.bindDefectsToExternalIssueEnabled != null) {
+      json[r'bindDefectsToExternalIssueEnabled'] = this.bindDefectsToExternalIssueEnabled;
+    } else {
+      json[r'bindDefectsToExternalIssueEnabled'] = null;
+    }
     if (this.testSuite != null) {
       json[r'testSuite'] = this.testSuite;
     } else {
@@ -167,6 +189,8 @@ class CreateTestPlanApiModel {
         build: mapValueOfType<String>(json, r'build'),
         productName: mapValueOfType<String>(json, r'productName'),
         hasAutomaticDurationTimer: mapValueOfType<bool>(json, r'hasAutomaticDurationTimer'),
+        url: mapValueOfType<String>(json, r'url'),
+        bindDefectsToExternalIssueEnabled: mapValueOfType<bool>(json, r'bindDefectsToExternalIssueEnabled'),
         testSuite: TestSuiteTestPlanApiModel.fromJson(json[r'testSuite']),
       );
     }

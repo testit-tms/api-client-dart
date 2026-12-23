@@ -16,114 +16,6 @@ class TestPlansApi {
 
   final ApiClient apiClient;
 
-  /// Add test-points to TestPlan with sections
-  ///
-  /// Note: This method returns the HTTP [Response].
-  ///
-  /// Parameters:
-  ///
-  /// * [String] id (required):
-  ///   Test plan internal (guid format) or global (int format) identifier
-  ///
-  /// * [WorkItemSelectModel] workItemSelectModel:
-  ///   Filter object to retrieve work items for test-suite's project
-  Future<Response> addTestPointsWithSectionsWithHttpInfo(String id, { WorkItemSelectModel? workItemSelectModel, }) async {
-    // ignore: prefer_const_declarations
-    final path = r'/api/v2/testPlans/{id}/test-points/withSections'
-      .replaceAll('{id}', id);
-
-    // ignore: prefer_final_locals
-    Object? postBody = workItemSelectModel;
-
-    final queryParams = <QueryParam>[];
-    final headerParams = <String, String>{};
-    final formParams = <String, String>{};
-
-    const contentTypes = <String>['application/json'];
-
-
-    return apiClient.invokeAPI(
-      path,
-      'POST',
-      queryParams,
-      postBody,
-      headerParams,
-      formParams,
-      contentTypes.isEmpty ? null : contentTypes.first,
-    );
-  }
-
-  /// Add test-points to TestPlan with sections
-  ///
-  /// Parameters:
-  ///
-  /// * [String] id (required):
-  ///   Test plan internal (guid format) or global (int format) identifier
-  ///
-  /// * [WorkItemSelectModel] workItemSelectModel:
-  ///   Filter object to retrieve work items for test-suite's project
-  Future<void> addTestPointsWithSections(String id, { WorkItemSelectModel? workItemSelectModel, }) async {
-    final response = await addTestPointsWithSectionsWithHttpInfo(id,  workItemSelectModel: workItemSelectModel, );
-    if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException(response.statusCode, await _decodeBodyBytes(response));
-    }
-  }
-
-  /// Add WorkItems to TestPlan with Sections as TestSuites
-  ///
-  ///  Use case  User sets TestPlan identifier  User sets WorkItem identifiers (listed in request example)  User runs method execution  System added WorkItems and Sections to TestPlan  System returns no content response
-  ///
-  /// Note: This method returns the HTTP [Response].
-  ///
-  /// Parameters:
-  ///
-  /// * [String] id (required):
-  ///   Test plan internal (guid format) or global (int format) identifier
-  ///
-  /// * [Set<String>] requestBody:
-  Future<Response> addWorkItemsWithSectionsWithHttpInfo(String id, { Set<String>? requestBody, }) async {
-    // ignore: prefer_const_declarations
-    final path = r'/api/v2/testPlans/{id}/workItems/withSections'
-      .replaceAll('{id}', id);
-
-    // ignore: prefer_final_locals
-    Object? postBody = requestBody;
-
-    final queryParams = <QueryParam>[];
-    final headerParams = <String, String>{};
-    final formParams = <String, String>{};
-
-    const contentTypes = <String>['application/json'];
-
-
-    return apiClient.invokeAPI(
-      path,
-      'POST',
-      queryParams,
-      postBody,
-      headerParams,
-      formParams,
-      contentTypes.isEmpty ? null : contentTypes.first,
-    );
-  }
-
-  /// Add WorkItems to TestPlan with Sections as TestSuites
-  ///
-  ///  Use case  User sets TestPlan identifier  User sets WorkItem identifiers (listed in request example)  User runs method execution  System added WorkItems and Sections to TestPlan  System returns no content response
-  ///
-  /// Parameters:
-  ///
-  /// * [String] id (required):
-  ///   Test plan internal (guid format) or global (int format) identifier
-  ///
-  /// * [Set<String>] requestBody:
-  Future<void> addWorkItemsWithSections(String id, { Set<String>? requestBody, }) async {
-    final response = await addWorkItemsWithSectionsWithHttpInfo(id,  requestBody: requestBody, );
-    if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException(response.statusCode, await _decodeBodyBytes(response));
-    }
-  }
-
   /// Get analytics by TestPlan
   ///
   ///  Use case  User sets test plan identifier  User runs method execution  System returns analytics by test plan
@@ -760,121 +652,6 @@ class TestPlansApi {
     return null;
   }
 
-  /// Get TestPoints with last result from TestPlan
-  ///
-  ///  Use case  User sets test plan identifier  User sets filter (listed in request example)  User runs method execution  System return test points with last result from test plan
-  ///
-  /// Note: This method returns the HTTP [Response].
-  ///
-  /// Parameters:
-  ///
-  /// * [String] id (required):
-  ///   Test plan internal (guid format) or global (int format) identifier
-  ///
-  /// * [String] testerId:
-  ///
-  /// * [int] skip:
-  ///   Amount of items to be skipped (offset)
-  ///
-  /// * [int] take:
-  ///   Amount of items to be taken (limit)
-  ///
-  /// * [String] orderBy:
-  ///   SQL-like  ORDER BY statement (column1 ASC|DESC , column2 ASC|DESC)
-  ///
-  /// * [String] searchField:
-  ///   Property name for searching
-  ///
-  /// * [String] searchValue:
-  ///   Value for searching
-  Future<Response> apiV2TestPlansIdTestPointsLastResultsGetWithHttpInfo(String id, { String? testerId, int? skip, int? take, String? orderBy, String? searchField, String? searchValue, }) async {
-    // ignore: prefer_const_declarations
-    final path = r'/api/v2/testPlans/{id}/testPoints/lastResults'
-      .replaceAll('{id}', id);
-
-    // ignore: prefer_final_locals
-    Object? postBody;
-
-    final queryParams = <QueryParam>[];
-    final headerParams = <String, String>{};
-    final formParams = <String, String>{};
-
-    if (testerId != null) {
-      queryParams.addAll(_queryParams('', 'testerId', testerId));
-    }
-    if (skip != null) {
-      queryParams.addAll(_queryParams('', 'Skip', skip));
-    }
-    if (take != null) {
-      queryParams.addAll(_queryParams('', 'Take', take));
-    }
-    if (orderBy != null) {
-      queryParams.addAll(_queryParams('', 'OrderBy', orderBy));
-    }
-    if (searchField != null) {
-      queryParams.addAll(_queryParams('', 'SearchField', searchField));
-    }
-    if (searchValue != null) {
-      queryParams.addAll(_queryParams('', 'SearchValue', searchValue));
-    }
-
-    const contentTypes = <String>[];
-
-
-    return apiClient.invokeAPI(
-      path,
-      'GET',
-      queryParams,
-      postBody,
-      headerParams,
-      formParams,
-      contentTypes.isEmpty ? null : contentTypes.first,
-    );
-  }
-
-  /// Get TestPoints with last result from TestPlan
-  ///
-  ///  Use case  User sets test plan identifier  User sets filter (listed in request example)  User runs method execution  System return test points with last result from test plan
-  ///
-  /// Parameters:
-  ///
-  /// * [String] id (required):
-  ///   Test plan internal (guid format) or global (int format) identifier
-  ///
-  /// * [String] testerId:
-  ///
-  /// * [int] skip:
-  ///   Amount of items to be skipped (offset)
-  ///
-  /// * [int] take:
-  ///   Amount of items to be taken (limit)
-  ///
-  /// * [String] orderBy:
-  ///   SQL-like  ORDER BY statement (column1 ASC|DESC , column2 ASC|DESC)
-  ///
-  /// * [String] searchField:
-  ///   Property name for searching
-  ///
-  /// * [String] searchValue:
-  ///   Value for searching
-  Future<List<TestPointWithLastResultResponseModel>?> apiV2TestPlansIdTestPointsLastResultsGet(String id, { String? testerId, int? skip, int? take, String? orderBy, String? searchField, String? searchValue, }) async {
-    final response = await apiV2TestPlansIdTestPointsLastResultsGetWithHttpInfo(id,  testerId: testerId, skip: skip, take: take, orderBy: orderBy, searchField: searchField, searchValue: searchValue, );
-    if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException(response.statusCode, await _decodeBodyBytes(response));
-    }
-    // When a remote server returns no body with a status of 204, we shall not decode it.
-    // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
-    // FormatException when trying to decode an empty string.
-    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
-      final responseBody = await _decodeBodyBytes(response);
-      return (await apiClient.deserializeAsync(responseBody, 'List<TestPointWithLastResultResponseModel>') as List)
-        .cast<TestPointWithLastResultResponseModel>()
-        .toList(growable: false);
-
-    }
-    return null;
-  }
-
   /// Reset TestPoints status of TestPlan
   ///
   ///  Use case  User sets test plan identifier  User sets test points identifiers  User runs method execution  System reset test points statuses of test plan
@@ -1476,7 +1253,7 @@ class TestPlansApi {
 
   /// Clone TestPlan
   ///
-  ///  Use case  User sets test plan identifier  User runs method execution  System clones test plan  System returns test plan (listed in response example)
+  ///  Use case  User sets test plan identifier  User chooses whether to keep assigned testers  User runs method execution  System clones test plan  System returns test plan (listed in response example)
   ///
   /// Note: This method returns the HTTP [Response].
   ///
@@ -1484,19 +1261,22 @@ class TestPlansApi {
   ///
   /// * [String] id (required):
   ///   Test plan internal (guid format) or global (int format) identifier
-  Future<Response> cloneWithHttpInfo(String id,) async {
+  ///
+  /// * [CloneTestPlanApiModel] cloneTestPlanApiModel:
+  ///   Clone options. An empty body keeps the previous behavior — testers of the copy are reset
+  Future<Response> cloneWithHttpInfo(String id, { CloneTestPlanApiModel? cloneTestPlanApiModel, }) async {
     // ignore: prefer_const_declarations
     final path = r'/api/v2/testPlans/{id}/clone'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object? postBody;
+    Object? postBody = cloneTestPlanApiModel;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const contentTypes = <String>[];
+    const contentTypes = <String>['application/json'];
 
 
     return apiClient.invokeAPI(
@@ -1512,14 +1292,17 @@ class TestPlansApi {
 
   /// Clone TestPlan
   ///
-  ///  Use case  User sets test plan identifier  User runs method execution  System clones test plan  System returns test plan (listed in response example)
+  ///  Use case  User sets test plan identifier  User chooses whether to keep assigned testers  User runs method execution  System clones test plan  System returns test plan (listed in response example)
   ///
   /// Parameters:
   ///
   /// * [String] id (required):
   ///   Test plan internal (guid format) or global (int format) identifier
-  Future<TestPlanModel?> clone(String id,) async {
-    final response = await cloneWithHttpInfo(id,);
+  ///
+  /// * [CloneTestPlanApiModel] cloneTestPlanApiModel:
+  ///   Clone options. An empty body keeps the previous behavior — testers of the copy are reset
+  Future<TestPlanModel?> clone(String id, { CloneTestPlanApiModel? cloneTestPlanApiModel, }) async {
+    final response = await cloneWithHttpInfo(id,  cloneTestPlanApiModel: cloneTestPlanApiModel, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }

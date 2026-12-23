@@ -142,6 +142,9 @@ String parameterToString(dynamic value) {
   if (value is RequestTypeModel) {
     return RequestTypeModelTypeTransformer().encode(value).toString();
   }
+  if (value is TestCaseCoverageMode) {
+    return TestCaseCoverageModeTypeTransformer().encode(value).toString();
+  }
   if (value is TestPlanStatus) {
     return TestPlanStatusTypeTransformer().encode(value).toString();
   }
@@ -162,6 +165,9 @@ String parameterToString(dynamic value) {
   }
   if (value is TestStatusType) {
     return TestStatusTypeTypeTransformer().encode(value).toString();
+  }
+  if (value is TestStrategy) {
+    return TestStrategyTypeTransformer().encode(value).toString();
   }
   if (value is TestSuiteType) {
     return TestSuiteTypeTypeTransformer().encode(value).toString();

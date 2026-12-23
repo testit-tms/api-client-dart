@@ -13,12 +13,16 @@ part of testit_api_client_dart;
 class CustomAttributeChangeModel {
   /// Returns a new [CustomAttributeChangeModel] instance.
   CustomAttributeChangeModel({
+    required this.oldValue,
+    required this.newValue,
     this.type,
     this.oldAttributeName,
     this.newAttributeName,
-    this.oldValue,
-    this.newValue,
   });
+
+  Object? oldValue;
+
+  Object? newValue;
 
   String? type;
 
@@ -26,32 +30,38 @@ class CustomAttributeChangeModel {
 
   String? newAttributeName;
 
-  Object? oldValue;
-
-  Object? newValue;
-
   @override
   bool operator ==(Object other) => identical(this, other) || other is CustomAttributeChangeModel &&
+    other.oldValue == oldValue &&
+    other.newValue == newValue &&
     other.type == type &&
     other.oldAttributeName == oldAttributeName &&
-    other.newAttributeName == newAttributeName &&
-    other.oldValue == oldValue &&
-    other.newValue == newValue;
+    other.newAttributeName == newAttributeName;
 
   @override
   int get hashCode =>
     // ignore: unnecessary_parenthesis
+    (oldValue == null ? 0 : oldValue!.hashCode) +
+    (newValue == null ? 0 : newValue!.hashCode) +
     (type == null ? 0 : type!.hashCode) +
     (oldAttributeName == null ? 0 : oldAttributeName!.hashCode) +
-    (newAttributeName == null ? 0 : newAttributeName!.hashCode) +
-    (oldValue == null ? 0 : oldValue!.hashCode) +
-    (newValue == null ? 0 : newValue!.hashCode);
+    (newAttributeName == null ? 0 : newAttributeName!.hashCode);
 
   @override
-  String toString() => 'CustomAttributeChangeModel[type=$type, oldAttributeName=$oldAttributeName, newAttributeName=$newAttributeName, oldValue=$oldValue, newValue=$newValue]';
+  String toString() => 'CustomAttributeChangeModel[oldValue=$oldValue, newValue=$newValue, type=$type, oldAttributeName=$oldAttributeName, newAttributeName=$newAttributeName]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
+    if (this.oldValue != null) {
+      json[r'oldValue'] = this.oldValue;
+    } else {
+      json[r'oldValue'] = null;
+    }
+    if (this.newValue != null) {
+      json[r'newValue'] = this.newValue;
+    } else {
+      json[r'newValue'] = null;
+    }
     if (this.type != null) {
       json[r'type'] = this.type;
     } else {
@@ -66,16 +76,6 @@ class CustomAttributeChangeModel {
       json[r'newAttributeName'] = this.newAttributeName;
     } else {
       json[r'newAttributeName'] = null;
-    }
-    if (this.oldValue != null) {
-      json[r'oldValue'] = this.oldValue;
-    } else {
-      json[r'oldValue'] = null;
-    }
-    if (this.newValue != null) {
-      json[r'newValue'] = this.newValue;
-    } else {
-      json[r'newValue'] = null;
     }
     return json;
   }
@@ -99,11 +99,11 @@ class CustomAttributeChangeModel {
       }());
 
       return CustomAttributeChangeModel(
+        oldValue: mapValueOfType<Object>(json, r'oldValue'),
+        newValue: mapValueOfType<Object>(json, r'newValue'),
         type: mapValueOfType<String>(json, r'type'),
         oldAttributeName: mapValueOfType<String>(json, r'oldAttributeName'),
         newAttributeName: mapValueOfType<String>(json, r'newAttributeName'),
-        oldValue: mapValueOfType<Object>(json, r'oldValue'),
-        newValue: mapValueOfType<Object>(json, r'newValue'),
       );
     }
     return null;
@@ -151,6 +151,8 @@ class CustomAttributeChangeModel {
 
   /// The list of required keys that must be present in a JSON.
   static const requiredKeys = <String>{
+    'oldValue',
+    'newValue',
   };
 }
 

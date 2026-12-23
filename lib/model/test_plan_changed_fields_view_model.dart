@@ -25,6 +25,8 @@ class TestPlanChangedFieldsViewModel {
     this.testResults,
     this.locking,
     this.hasAutomaticDurationTimer,
+    this.url,
+    this.bindDefectsToExternalIssueEnabled,
     this.attributes = const {},
   });
 
@@ -52,6 +54,10 @@ class TestPlanChangedFieldsViewModel {
 
   BooleanNullableChangedFieldViewModel? hasAutomaticDurationTimer;
 
+  StringChangedFieldViewModel? url;
+
+  BooleanNullableChangedFieldViewModel? bindDefectsToExternalIssueEnabled;
+
   Map<String, CustomAttributeChangeModel>? attributes;
 
   @override
@@ -68,6 +74,8 @@ class TestPlanChangedFieldsViewModel {
     other.testResults == testResults &&
     other.locking == locking &&
     other.hasAutomaticDurationTimer == hasAutomaticDurationTimer &&
+    other.url == url &&
+    other.bindDefectsToExternalIssueEnabled == bindDefectsToExternalIssueEnabled &&
     _deepEquality.equals(other.attributes, attributes);
 
   @override
@@ -85,10 +93,12 @@ class TestPlanChangedFieldsViewModel {
     (testResults == null ? 0 : testResults!.hashCode) +
     (locking == null ? 0 : locking!.hashCode) +
     (hasAutomaticDurationTimer == null ? 0 : hasAutomaticDurationTimer!.hashCode) +
+    (url == null ? 0 : url!.hashCode) +
+    (bindDefectsToExternalIssueEnabled == null ? 0 : bindDefectsToExternalIssueEnabled!.hashCode) +
     (attributes == null ? 0 : attributes!.hashCode);
 
   @override
-  String toString() => 'TestPlanChangedFieldsViewModel[name=$name, description=$description, productName=$productName, build=$build, period=$period, status=$status, tags=$tags, testSuite=$testSuite, testPoints=$testPoints, testResults=$testResults, locking=$locking, hasAutomaticDurationTimer=$hasAutomaticDurationTimer, attributes=$attributes]';
+  String toString() => 'TestPlanChangedFieldsViewModel[name=$name, description=$description, productName=$productName, build=$build, period=$period, status=$status, tags=$tags, testSuite=$testSuite, testPoints=$testPoints, testResults=$testResults, locking=$locking, hasAutomaticDurationTimer=$hasAutomaticDurationTimer, url=$url, bindDefectsToExternalIssueEnabled=$bindDefectsToExternalIssueEnabled, attributes=$attributes]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
@@ -152,6 +162,16 @@ class TestPlanChangedFieldsViewModel {
     } else {
       json[r'hasAutomaticDurationTimer'] = null;
     }
+    if (this.url != null) {
+      json[r'url'] = this.url;
+    } else {
+      json[r'url'] = null;
+    }
+    if (this.bindDefectsToExternalIssueEnabled != null) {
+      json[r'bindDefectsToExternalIssueEnabled'] = this.bindDefectsToExternalIssueEnabled;
+    } else {
+      json[r'bindDefectsToExternalIssueEnabled'] = null;
+    }
     if (this.attributes != null) {
       json[r'attributes'] = this.attributes;
     } else {
@@ -191,6 +211,8 @@ class TestPlanChangedFieldsViewModel {
         testResults: TestResultChangeViewModelChangedFieldViewModel.fromJson(json[r'testResults']),
         locking: BooleanChangedFieldViewModel.fromJson(json[r'locking']),
         hasAutomaticDurationTimer: BooleanNullableChangedFieldViewModel.fromJson(json[r'hasAutomaticDurationTimer']),
+        url: StringChangedFieldViewModel.fromJson(json[r'url']),
+        bindDefectsToExternalIssueEnabled: BooleanNullableChangedFieldViewModel.fromJson(json[r'bindDefectsToExternalIssueEnabled']),
         attributes: CustomAttributeChangeModel.mapFromJson(json[r'attributes']),
       );
     }

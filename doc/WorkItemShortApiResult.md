@@ -24,7 +24,7 @@ Name | Type | Description | Notes
 **priority** | [**WorkItemPriorityModel**](WorkItemPriorityModel.md) | Work Item priority level | 
 **sourceType** | [**WorkItemSourceTypeModel**](WorkItemSourceTypeModel.md) | Work Item priority level | 
 **isDeleted** | **bool** | Flag determining whether Work Item is deleted | 
-**iterations** | [**List<IterationApiResult>**](IterationApiResult.md) | Set of iterations related to Work Item | [default to const []]
+**iterations** | [**List<IterationApiResult>**](IterationApiResult.md) | Set of iterations related to Work Item. Incomplete in search responses (ids only / may be empty). Use GET work item by id for full iterations. | [default to const []]
 **links** | [**List<LinkShortApiResult>**](LinkShortApiResult.md) | Set of links related to Work Item | [default to const []]
 **medianDuration** | **int** | Work Item median duration | [optional] 
 **attributes** | [**Map<String, Object>**](Object.md) | Work Item attributes | [optional] [default to const {}]

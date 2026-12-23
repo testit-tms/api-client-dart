@@ -22,6 +22,7 @@ class TestPlanTestPointsWorkItemSearchApiResult {
     this.tags = const [],
     this.attributes = const {},
     required this.isAutomated,
+    required this.type,
     required this.name,
     required this.priority,
     required this.section,
@@ -50,6 +51,8 @@ class TestPlanTestPointsWorkItemSearchApiResult {
 
   bool isAutomated;
 
+  WorkItemEntityTypeApiModel type;
+
   String name;
 
   WorkItemPriority priority;
@@ -77,6 +80,7 @@ class TestPlanTestPointsWorkItemSearchApiResult {
     _deepEquality.equals(other.tags, tags) &&
     _deepEquality.equals(other.attributes, attributes) &&
     other.isAutomated == isAutomated &&
+    other.type == type &&
     other.name == name &&
     other.priority == priority &&
     other.section == section &&
@@ -98,6 +102,7 @@ class TestPlanTestPointsWorkItemSearchApiResult {
     (tags.hashCode) +
     (attributes.hashCode) +
     (isAutomated.hashCode) +
+    (type.hashCode) +
     (name.hashCode) +
     (priority.hashCode) +
     (section.hashCode) +
@@ -108,7 +113,7 @@ class TestPlanTestPointsWorkItemSearchApiResult {
     (modified == null ? 0 : modified!.hashCode);
 
   @override
-  String toString() => 'TestPlanTestPointsWorkItemSearchApiResult[id=$id, globalId=$globalId, versionId=$versionId, versionNumber=$versionNumber, duration=$duration, state=$state, tags=$tags, attributes=$attributes, isAutomated=$isAutomated, name=$name, priority=$priority, section=$section, created=$created, medianDuration=$medianDuration, isDeleted=$isDeleted, orderRank=$orderRank, modified=$modified]';
+  String toString() => 'TestPlanTestPointsWorkItemSearchApiResult[id=$id, globalId=$globalId, versionId=$versionId, versionNumber=$versionNumber, duration=$duration, state=$state, tags=$tags, attributes=$attributes, isAutomated=$isAutomated, type=$type, name=$name, priority=$priority, section=$section, created=$created, medianDuration=$medianDuration, isDeleted=$isDeleted, orderRank=$orderRank, modified=$modified]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
@@ -121,6 +126,7 @@ class TestPlanTestPointsWorkItemSearchApiResult {
       json[r'tags'] = this.tags;
       json[r'attributes'] = this.attributes;
       json[r'isAutomated'] = this.isAutomated;
+      json[r'type'] = this.type;
       json[r'name'] = this.name;
       json[r'priority'] = this.priority;
       json[r'section'] = this.section;
@@ -178,6 +184,7 @@ class TestPlanTestPointsWorkItemSearchApiResult {
             : const [],
         attributes: mapCastOfType<String, Object>(json, r'attributes')!,
         isAutomated: mapValueOfType<bool>(json, r'isAutomated')!,
+        type: WorkItemEntityTypeApiModel.fromJson(json[r'type'])!,
         name: mapValueOfType<String>(json, r'name')!,
         priority: WorkItemPriority.fromJson(json[r'priority'])!,
         section: TestPlanTestPointsSectionSearchApiResult.fromJson(json[r'section'])!,
@@ -242,6 +249,7 @@ class TestPlanTestPointsWorkItemSearchApiResult {
     'tags',
     'attributes',
     'isAutomated',
+    'type',
     'name',
     'priority',
     'section',

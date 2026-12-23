@@ -10,6 +10,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **id** | **String** |  | 
 **workItem** | [**SharedStepModel**](SharedStepModel.md) | Nested shared steps are allowed | [optional] 
+**steps** | [**List<StepModel>**](StepModel.md) | Filled for auto test cases from the linked autotest | [optional] [default to const []]
 **action** | **String** |  | [optional] 
 **expected** | **String** |  | [optional] 
 **testData** | **String** |  | [optional] 

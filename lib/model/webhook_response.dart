@@ -13,63 +13,75 @@ part of testit_api_client_dart;
 class WebhookResponse {
   /// Returns a new [WebhookResponse] instance.
   WebhookResponse({
+    required this.uri,
     required this.statusCode,
+    required this.requestBody,
     required this.requestMeta,
     required this.responseBody,
     required this.responseMeta,
-    this.uri,
-    this.requestBody,
   });
-
-  int statusCode;
-
-  String requestMeta;
-
-  String responseBody;
-
-  String responseMeta;
 
   String? uri;
 
+  int statusCode;
+
   String? requestBody;
+
+  String? requestMeta;
+
+  String? responseBody;
+
+  String? responseMeta;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is WebhookResponse &&
+    other.uri == uri &&
     other.statusCode == statusCode &&
+    other.requestBody == requestBody &&
     other.requestMeta == requestMeta &&
     other.responseBody == responseBody &&
-    other.responseMeta == responseMeta &&
-    other.uri == uri &&
-    other.requestBody == requestBody;
+    other.responseMeta == responseMeta;
 
   @override
   int get hashCode =>
     // ignore: unnecessary_parenthesis
-    (statusCode.hashCode) +
-    (requestMeta.hashCode) +
-    (responseBody.hashCode) +
-    (responseMeta.hashCode) +
     (uri == null ? 0 : uri!.hashCode) +
-    (requestBody == null ? 0 : requestBody!.hashCode);
+    (statusCode.hashCode) +
+    (requestBody == null ? 0 : requestBody!.hashCode) +
+    (requestMeta == null ? 0 : requestMeta!.hashCode) +
+    (responseBody == null ? 0 : responseBody!.hashCode) +
+    (responseMeta == null ? 0 : responseMeta!.hashCode);
 
   @override
-  String toString() => 'WebhookResponse[statusCode=$statusCode, requestMeta=$requestMeta, responseBody=$responseBody, responseMeta=$responseMeta, uri=$uri, requestBody=$requestBody]';
+  String toString() => 'WebhookResponse[uri=$uri, statusCode=$statusCode, requestBody=$requestBody, requestMeta=$requestMeta, responseBody=$responseBody, responseMeta=$responseMeta]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'statusCode'] = this.statusCode;
-      json[r'requestMeta'] = this.requestMeta;
-      json[r'responseBody'] = this.responseBody;
-      json[r'responseMeta'] = this.responseMeta;
     if (this.uri != null) {
       json[r'uri'] = this.uri;
     } else {
       json[r'uri'] = null;
     }
+      json[r'statusCode'] = this.statusCode;
     if (this.requestBody != null) {
       json[r'requestBody'] = this.requestBody;
     } else {
       json[r'requestBody'] = null;
+    }
+    if (this.requestMeta != null) {
+      json[r'requestMeta'] = this.requestMeta;
+    } else {
+      json[r'requestMeta'] = null;
+    }
+    if (this.responseBody != null) {
+      json[r'responseBody'] = this.responseBody;
+    } else {
+      json[r'responseBody'] = null;
+    }
+    if (this.responseMeta != null) {
+      json[r'responseMeta'] = this.responseMeta;
+    } else {
+      json[r'responseMeta'] = null;
     }
     return json;
   }
@@ -93,12 +105,12 @@ class WebhookResponse {
       }());
 
       return WebhookResponse(
-        statusCode: mapValueOfType<int>(json, r'statusCode')!,
-        requestMeta: mapValueOfType<String>(json, r'requestMeta')!,
-        responseBody: mapValueOfType<String>(json, r'responseBody')!,
-        responseMeta: mapValueOfType<String>(json, r'responseMeta')!,
         uri: mapValueOfType<String>(json, r'uri'),
+        statusCode: mapValueOfType<int>(json, r'statusCode')!,
         requestBody: mapValueOfType<String>(json, r'requestBody'),
+        requestMeta: mapValueOfType<String>(json, r'requestMeta'),
+        responseBody: mapValueOfType<String>(json, r'responseBody'),
+        responseMeta: mapValueOfType<String>(json, r'responseMeta'),
       );
     }
     return null;
@@ -146,7 +158,9 @@ class WebhookResponse {
 
   /// The list of required keys that must be present in a JSON.
   static const requiredKeys = <String>{
+    'uri',
     'statusCode',
+    'requestBody',
     'requestMeta',
     'responseBody',
     'responseMeta',

@@ -10,6 +10,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **id** | **String** |  | 
 **parameterKeyId** | **String** |  | 
+**isDeleted** | **bool** | Indicates that the parameter option is deleted | 
 **value** | **String** | Value of the parameter | 
 **name** | **String** | Key of the parameter | 
 **projectIds** | **List<String>** |  | [default to const []]

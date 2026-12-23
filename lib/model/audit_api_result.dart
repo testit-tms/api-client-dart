@@ -18,10 +18,13 @@ class AuditApiResult {
     this.userName,
   });
 
+  /// Identifier of the user.
   String userId;
 
+  /// Date and time of the audit entry.
   DateTime dateTime;
 
+  /// Name of the user. Absent when the user is not found.
   String? userName;
 
   @override

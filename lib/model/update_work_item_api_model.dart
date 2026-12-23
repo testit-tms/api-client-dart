@@ -27,9 +27,13 @@ class UpdateWorkItemApiModel {
     this.postconditionSteps = const [],
     this.iterations = const [],
     this.autoTests = const [],
+    this.relatedWorkItems = const [],
     this.attachments = const [],
     this.links = const [],
     this.parameters = const [],
+    this.layerName,
+    this.layerSource,
+    this.resetLayer,
   });
 
   /// Unique identifier of the work item
@@ -77,6 +81,9 @@ class UpdateWorkItemApiModel {
   /// Set of automated tests linked to the work item
   List<AutoTestIdModel>? autoTests;
 
+  /// Set of related test cases linked to the work item. If the current work item is manual test case, the field contains related auto test cases. If the current work item is auto test case, the field is ignored.
+  List<AssignRelatedTestCaseIdApiModel>? relatedWorkItems;
+
   /// Set of files attached to the work item
   List<AssignAttachmentApiModel>? attachments;
 
@@ -85,6 +92,15 @@ class UpdateWorkItemApiModel {
 
   /// Set of parameter keys associated with the work item
   List<WorkItemParameterKeyApiModel>? parameters;
+
+  /// Name of test pyramid layer associated with the work item
+  String? layerName;
+
+  /// Source of test pyramid layer associated with the work item
+  LayerSource? layerSource;
+
+  /// Reset current test pyramid layer associated with the work item and re-evaluates it
+  bool? resetLayer;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is UpdateWorkItemApiModel &&
@@ -102,9 +118,13 @@ class UpdateWorkItemApiModel {
     _deepEquality.equals(other.postconditionSteps, postconditionSteps) &&
     _deepEquality.equals(other.iterations, iterations) &&
     _deepEquality.equals(other.autoTests, autoTests) &&
+    _deepEquality.equals(other.relatedWorkItems, relatedWorkItems) &&
     _deepEquality.equals(other.attachments, attachments) &&
     _deepEquality.equals(other.links, links) &&
-    _deepEquality.equals(other.parameters, parameters);
+    _deepEquality.equals(other.parameters, parameters) &&
+    other.layerName == layerName &&
+    other.layerSource == layerSource &&
+    other.resetLayer == resetLayer;
 
   @override
   int get hashCode =>
@@ -123,12 +143,16 @@ class UpdateWorkItemApiModel {
     (postconditionSteps == null ? 0 : postconditionSteps!.hashCode) +
     (iterations == null ? 0 : iterations!.hashCode) +
     (autoTests == null ? 0 : autoTests!.hashCode) +
+    (relatedWorkItems == null ? 0 : relatedWorkItems!.hashCode) +
     (attachments == null ? 0 : attachments!.hashCode) +
     (links == null ? 0 : links!.hashCode) +
-    (parameters == null ? 0 : parameters!.hashCode);
+    (parameters == null ? 0 : parameters!.hashCode) +
+    (layerName == null ? 0 : layerName!.hashCode) +
+    (layerSource == null ? 0 : layerSource!.hashCode) +
+    (resetLayer == null ? 0 : resetLayer!.hashCode);
 
   @override
-  String toString() => 'UpdateWorkItemApiModel[id=$id, sectionId=$sectionId, name=$name, duration=$duration, state=$state, priority=$priority, description=$description, attributes=$attributes, tags=$tags, preconditionSteps=$preconditionSteps, steps=$steps, postconditionSteps=$postconditionSteps, iterations=$iterations, autoTests=$autoTests, attachments=$attachments, links=$links, parameters=$parameters]';
+  String toString() => 'UpdateWorkItemApiModel[id=$id, sectionId=$sectionId, name=$name, duration=$duration, state=$state, priority=$priority, description=$description, attributes=$attributes, tags=$tags, preconditionSteps=$preconditionSteps, steps=$steps, postconditionSteps=$postconditionSteps, iterations=$iterations, autoTests=$autoTests, relatedWorkItems=$relatedWorkItems, attachments=$attachments, links=$links, parameters=$parameters, layerName=$layerName, layerSource=$layerSource, resetLayer=$resetLayer]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
@@ -178,6 +202,11 @@ class UpdateWorkItemApiModel {
     } else {
       json[r'autoTests'] = null;
     }
+    if (this.relatedWorkItems != null) {
+      json[r'relatedWorkItems'] = this.relatedWorkItems;
+    } else {
+      json[r'relatedWorkItems'] = null;
+    }
     if (this.attachments != null) {
       json[r'attachments'] = this.attachments;
     } else {
@@ -192,6 +221,21 @@ class UpdateWorkItemApiModel {
       json[r'parameters'] = this.parameters;
     } else {
       json[r'parameters'] = null;
+    }
+    if (this.layerName != null) {
+      json[r'layerName'] = this.layerName;
+    } else {
+      json[r'layerName'] = null;
+    }
+    if (this.layerSource != null) {
+      json[r'layerSource'] = this.layerSource;
+    } else {
+      json[r'layerSource'] = null;
+    }
+    if (this.resetLayer != null) {
+      json[r'resetLayer'] = this.resetLayer;
+    } else {
+      json[r'resetLayer'] = null;
     }
     return json;
   }
@@ -229,9 +273,13 @@ class UpdateWorkItemApiModel {
         postconditionSteps: UpdateStepApiModel.listFromJson(json[r'postconditionSteps']),
         iterations: AssignIterationApiModel.listFromJson(json[r'iterations']),
         autoTests: AutoTestIdModel.listFromJson(json[r'autoTests']),
+        relatedWorkItems: AssignRelatedTestCaseIdApiModel.listFromJson(json[r'relatedWorkItems']),
         attachments: AssignAttachmentApiModel.listFromJson(json[r'attachments']),
         links: UpdateLinkApiModel.listFromJson(json[r'links']),
         parameters: WorkItemParameterKeyApiModel.listFromJson(json[r'parameters']),
+        layerName: mapValueOfType<String>(json, r'layerName'),
+        layerSource: LayerSource.fromJson(json[r'layerSource']),
+        resetLayer: mapValueOfType<bool>(json, r'resetLayer'),
       );
     }
     return null;

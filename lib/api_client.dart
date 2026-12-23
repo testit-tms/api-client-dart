@@ -200,10 +200,10 @@ class ApiClient {
           return ApiExternalServiceCategoryTypeTransformer().decode(value);
         case 'AssignAttachmentApiModel':
           return AssignAttachmentApiModel.fromJson(value);
-        case 'AssignAutoTestCaseIdApiModel':
-          return AssignAutoTestCaseIdApiModel.fromJson(value);
         case 'AssignIterationApiModel':
           return AssignIterationApiModel.fromJson(value);
+        case 'AssignRelatedTestCaseIdApiModel':
+          return AssignRelatedTestCaseIdApiModel.fromJson(value);
         case 'AttachmentApiResult':
           return AttachmentApiResult.fromJson(value);
         case 'AttachmentChangeViewModel':
@@ -230,10 +230,10 @@ class ApiClient {
           return AutoTestBulkDeleteApiModel.fromJson(value);
         case 'AutoTestBulkDeleteApiResult':
           return AutoTestBulkDeleteApiResult.fromJson(value);
-        case 'AutoTestCaseApiModel':
-          return AutoTestCaseApiModel.fromJson(value);
-        case 'AutoTestCaseResult':
-          return AutoTestCaseResult.fromJson(value);
+        case 'AutoTestCase':
+          return AutoTestCase.fromJson(value);
+        case 'AutoTestCaseModel':
+          return AutoTestCaseModel.fromJson(value);
         case 'AutoTestChangeViewModel':
           return AutoTestChangeViewModel.fromJson(value);
         case 'AutoTestChangeViewModelArrayChangedFieldViewModel':
@@ -252,6 +252,8 @@ class ApiClient {
           return AutoTestFlakyBulkApiModel.fromJson(value);
         case 'AutoTestIdModel':
           return AutoTestIdModel.fromJson(value);
+        case 'AutoTestLayerModel':
+          return AutoTestLayerModel.fromJson(value);
         case 'AutoTestModel':
           return AutoTestModel.fromJson(value);
         case 'AutoTestModelV2GetModel':
@@ -330,6 +332,8 @@ class ApiClient {
           return BooleanChangedFieldViewModel.fromJson(value);
         case 'BooleanNullableChangedFieldViewModel':
           return BooleanNullableChangedFieldViewModel.fromJson(value);
+        case 'CloneTestPlanApiModel':
+          return CloneTestPlanApiModel.fromJson(value);
         case 'CollectionFilter':
           return CollectionFilter.fromJson(value);
         case 'CollectionOperator':
@@ -422,8 +426,6 @@ class ApiClient {
           return CreateWorkItemApiModel.fromJson(value);
         case 'CreateWorkItemCommentApiModel':
           return CreateWorkItemCommentApiModel.fromJson(value);
-        case 'CreateWorkItemPreviewsApiModel':
-          return CreateWorkItemPreviewsApiModel.fromJson(value);
         case 'CreateWorkflowApiModel':
           return CreateWorkflowApiModel.fromJson(value);
         case 'CustomAttributeApiResult':
@@ -552,10 +554,6 @@ class ApiClient {
           return FilterModel.fromJson(value);
         case 'FilterOperator':
           return FilterOperatorTypeTransformer().decode(value);
-        case 'GenerateWorkItemPreviewsApiModel':
-          return GenerateWorkItemPreviewsApiModel.fromJson(value);
-        case 'GenerateWorkItemPreviewsApiResult':
-          return GenerateWorkItemPreviewsApiResult.fromJson(value);
         case 'GetAIServiceModelsApiModel':
           return GetAIServiceModelsApiModel.fromJson(value);
         case 'GetExternalFormApiResult':
@@ -686,10 +684,6 @@ class ApiClient {
           return PeriodViewModel.fromJson(value);
         case 'PeriodViewModelChangedFieldViewModel':
           return PeriodViewModelChangedFieldViewModel.fromJson(value);
-        case 'PreviewsIssueLinkApiModel':
-          return PreviewsIssueLinkApiModel.fromJson(value);
-        case 'PreviewsIssueLinkApiResult':
-          return PreviewsIssueLinkApiResult.fromJson(value);
         case 'ProblemDetails':
           return ProblemDetails.fromJson(value);
         case 'ProjectApiResult':
@@ -744,6 +738,14 @@ class ApiClient {
           return ProjectTypeModelTypeTransformer().decode(value);
         case 'ProjectsFilterModel':
           return ProjectsFilterModel.fromJson(value);
+        case 'RelatedTestCaseApiModel':
+          return RelatedTestCaseApiModel.fromJson(value);
+        case 'RelatedTestCaseResult':
+          return RelatedTestCaseResult.fromJson(value);
+        case 'RelatedWorkItemChangeViewModel':
+          return RelatedWorkItemChangeViewModel.fromJson(value);
+        case 'RelatedWorkItemChangeViewModelArrayChangedFieldViewModel':
+          return RelatedWorkItemChangeViewModelArrayChangedFieldViewModel.fromJson(value);
         case 'ReplaceProjectExternalServiceApiModel':
           return ReplaceProjectExternalServiceApiModel.fromJson(value);
         case 'RequestType':
@@ -838,6 +840,8 @@ class ApiClient {
           return TagsExtractionApiModel.fromJson(value);
         case 'TagsFilterApiModel':
           return TagsFilterApiModel.fromJson(value);
+        case 'TestCaseCoverageMode':
+          return TestCaseCoverageModeTypeTransformer().decode(value);
         case 'TestPlanApiResult':
           return TestPlanApiResult.fromJson(value);
         case 'TestPlanChangeModel':
@@ -954,8 +958,6 @@ class ApiClient {
           return TestPointShortResponseModel.fromJson(value);
         case 'TestPointStatus':
           return TestPointStatusTypeTransformer().decode(value);
-        case 'TestPointWithLastResultResponseModel':
-          return TestPointWithLastResultResponseModel.fromJson(value);
         case 'TestPointsExtractionModel':
           return TestPointsExtractionModel.fromJson(value);
         case 'TestResultApiResult':
@@ -1056,6 +1058,8 @@ class ApiClient {
           return TestStatusShortApiResult.fromJson(value);
         case 'TestStatusType':
           return TestStatusTypeTypeTransformer().decode(value);
+        case 'TestStrategy':
+          return TestStrategyTypeTransformer().decode(value);
         case 'TestSuiteApiResult':
           return TestSuiteApiResult.fromJson(value);
         case 'TestSuiteChangeViewModel':
@@ -1226,10 +1230,6 @@ class ApiClient {
           return WorkItemParameterKeyApiResult.fromJson(value);
         case 'WorkItemParameterKeyModel':
           return WorkItemParameterKeyModel.fromJson(value);
-        case 'WorkItemPreviewApiModel':
-          return WorkItemPreviewApiModel.fromJson(value);
-        case 'WorkItemPreviewStepApiModel':
-          return WorkItemPreviewStepApiModel.fromJson(value);
         case 'WorkItemPriority':
           return WorkItemPriorityTypeTransformer().decode(value);
         case 'WorkItemPriorityApiModel':

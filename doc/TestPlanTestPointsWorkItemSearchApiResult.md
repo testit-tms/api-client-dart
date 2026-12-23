@@ -17,6 +17,7 @@ Name | Type | Description | Notes
 **tags** | **List<String>** |  | [default to const []]
 **attributes** | [**Map<String, Object>**](Object.md) |  | [default to const {}]
 **isAutomated** | **bool** |  | 
+**type** | [**WorkItemEntityTypeApiModel**](WorkItemEntityTypeApiModel.md) |  | 
 **name** | **String** |  | 
 **priority** | [**WorkItemPriority**](WorkItemPriority.md) |  | 
 **section** | [**TestPlanTestPointsSectionSearchApiResult**](TestPlanTestPointsSectionSearchApiResult.md) |  | 

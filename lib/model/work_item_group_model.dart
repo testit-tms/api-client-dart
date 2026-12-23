@@ -13,42 +13,42 @@ part of testit_api_client_dart;
 class WorkItemGroupModel {
   /// Returns a new [WorkItemGroupModel] instance.
   WorkItemGroupModel({
+    required this.key,
     required this.size,
     this.workItems = const [],
-    this.key,
   });
+
+  Object? key;
 
   int size;
 
   List<WorkItemShortModel> workItems;
 
-  Object? key;
-
   @override
   bool operator ==(Object other) => identical(this, other) || other is WorkItemGroupModel &&
+    other.key == key &&
     other.size == size &&
-    _deepEquality.equals(other.workItems, workItems) &&
-    other.key == key;
+    _deepEquality.equals(other.workItems, workItems);
 
   @override
   int get hashCode =>
     // ignore: unnecessary_parenthesis
+    (key == null ? 0 : key!.hashCode) +
     (size.hashCode) +
-    (workItems.hashCode) +
-    (key == null ? 0 : key!.hashCode);
+    (workItems.hashCode);
 
   @override
-  String toString() => 'WorkItemGroupModel[size=$size, workItems=$workItems, key=$key]';
+  String toString() => 'WorkItemGroupModel[key=$key, size=$size, workItems=$workItems]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'size'] = this.size;
-      json[r'workItems'] = this.workItems;
     if (this.key != null) {
       json[r'key'] = this.key;
     } else {
       json[r'key'] = null;
     }
+      json[r'size'] = this.size;
+      json[r'workItems'] = this.workItems;
     return json;
   }
 
@@ -71,9 +71,9 @@ class WorkItemGroupModel {
       }());
 
       return WorkItemGroupModel(
+        key: mapValueOfType<Object>(json, r'key'),
         size: mapValueOfType<int>(json, r'size')!,
         workItems: WorkItemShortModel.listFromJson(json[r'workItems']),
-        key: mapValueOfType<Object>(json, r'key'),
       );
     }
     return null;
@@ -121,6 +121,7 @@ class WorkItemGroupModel {
 
   /// The list of required keys that must be present in a JSON.
   static const requiredKeys = <String>{
+    'key',
     'size',
     'workItems',
   };

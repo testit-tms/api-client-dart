@@ -31,6 +31,7 @@ Name | Type | Description | Notes
 **postconditionSteps** | [**List<StepModel>**](StepModel.md) | Set of postcondition steps that are executed after completing the main steps | [default to const []]
 **iterations** | [**List<IterationModel>**](IterationModel.md) | Associated iterations linked to the work item | [default to const []]
 **autoTests** | [**List<AutoTestModel>**](AutoTestModel.md) | Automated tests associated with the work item | [default to const []]
+**relatedWorkItems** | [**List<RelatedTestCaseApiModel>**](RelatedTestCaseApiModel.md) | Set of related test cases linked to the work item. If the current work item is manual test case, the field contains related auto test cases. If the current work item is auto test case, the field contains related manual test cases. | [default to const []]
 **attachments** | [**List<AttachmentModel>**](AttachmentModel.md) | Files attached to the work item | [default to const []]
 **links** | [**List<LinkModel>**](LinkModel.md) | Set of links related to the work item | [default to const []]
 **externalIssues** | [**List<ExternalIssueApiResult>**](ExternalIssueApiResult.md) | Set of external issues related to the work item | [default to const []]
@@ -39,8 +40,12 @@ Name | Type | Description | Notes
 **createdById** | **String** | Unique identifier of the work item creator | 
 **isDeleted** | **bool** | Indicates whether the work item is marked as deleted | 
 **description** | **String** | Description of the work item | [optional] 
+**mustBeApproved** | **bool** | Indicates whether the work item has related manual tests with changes awaiting approval. Computed for auto test cases only; null for other work item types. | [optional] 
+**externalId** | **String** | External identifier of the work item from external systems | [optional] 
+**layer** | [**WorkItemLayerApiResult**](WorkItemLayerApiResult.md) | Test pyramid layer of the work item | [optional] 
 **modifiedDate** | [**DateTime**](DateTime.md) | Modification date of the work item | [optional] 
 **modifiedById** | **String** | Unique identifier of the work item modifier | [optional] 
+**namespace** | **String** | Full namespace of the work item | [optional] 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

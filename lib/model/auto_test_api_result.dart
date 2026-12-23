@@ -31,6 +31,7 @@ class AutoTestApiResult {
     this.title,
     this.description,
     this.externalKey,
+    this.autoTestCaseGlobalId,
     this.modifiedDate,
     this.modifiedById,
     this.lastTestRunId,
@@ -82,6 +83,9 @@ class AutoTestApiResult {
 
   String? externalKey;
 
+  /// Global identifier of the auto test case work item linked with the autotest
+  int? autoTestCaseGlobalId;
+
   DateTime? modifiedDate;
 
   String? modifiedById;
@@ -129,6 +133,7 @@ class AutoTestApiResult {
     other.title == title &&
     other.description == description &&
     other.externalKey == externalKey &&
+    other.autoTestCaseGlobalId == autoTestCaseGlobalId &&
     other.modifiedDate == modifiedDate &&
     other.modifiedById == modifiedById &&
     other.lastTestRunId == lastTestRunId &&
@@ -164,6 +169,7 @@ class AutoTestApiResult {
     (title == null ? 0 : title!.hashCode) +
     (description == null ? 0 : description!.hashCode) +
     (externalKey == null ? 0 : externalKey!.hashCode) +
+    (autoTestCaseGlobalId == null ? 0 : autoTestCaseGlobalId!.hashCode) +
     (modifiedDate == null ? 0 : modifiedDate!.hashCode) +
     (modifiedById == null ? 0 : modifiedById!.hashCode) +
     (lastTestRunId == null ? 0 : lastTestRunId!.hashCode) +
@@ -179,7 +185,7 @@ class AutoTestApiResult {
     (tags == null ? 0 : tags!.hashCode);
 
   @override
-  String toString() => 'AutoTestApiResult[id=$id, projectId=$projectId, name=$name, isFlaky=$isFlaky, globalId=$globalId, isDeleted=$isDeleted, mustBeApproved=$mustBeApproved, createdDate=$createdDate, createdById=$createdById, externalId=$externalId, namespace=$namespace, classname=$classname, steps=$steps, setup=$setup, teardown=$teardown, title=$title, description=$description, externalKey=$externalKey, modifiedDate=$modifiedDate, modifiedById=$modifiedById, lastTestRunId=$lastTestRunId, lastTestRunName=$lastTestRunName, lastTestResultId=$lastTestResultId, lastTestResultConfiguration=$lastTestResultConfiguration, lastTestResultOutcome=$lastTestResultOutcome, lastTestResultStatus=$lastTestResultStatus, stabilityPercentage=$stabilityPercentage, layer=$layer, links=$links, labels=$labels, tags=$tags]';
+  String toString() => 'AutoTestApiResult[id=$id, projectId=$projectId, name=$name, isFlaky=$isFlaky, globalId=$globalId, isDeleted=$isDeleted, mustBeApproved=$mustBeApproved, createdDate=$createdDate, createdById=$createdById, externalId=$externalId, namespace=$namespace, classname=$classname, steps=$steps, setup=$setup, teardown=$teardown, title=$title, description=$description, externalKey=$externalKey, autoTestCaseGlobalId=$autoTestCaseGlobalId, modifiedDate=$modifiedDate, modifiedById=$modifiedById, lastTestRunId=$lastTestRunId, lastTestRunName=$lastTestRunName, lastTestResultId=$lastTestResultId, lastTestResultConfiguration=$lastTestResultConfiguration, lastTestResultOutcome=$lastTestResultOutcome, lastTestResultStatus=$lastTestResultStatus, stabilityPercentage=$stabilityPercentage, layer=$layer, links=$links, labels=$labels, tags=$tags]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
@@ -236,6 +242,11 @@ class AutoTestApiResult {
       json[r'externalKey'] = this.externalKey;
     } else {
       json[r'externalKey'] = null;
+    }
+    if (this.autoTestCaseGlobalId != null) {
+      json[r'autoTestCaseGlobalId'] = this.autoTestCaseGlobalId;
+    } else {
+      json[r'autoTestCaseGlobalId'] = null;
     }
     if (this.modifiedDate != null) {
       json[r'modifiedDate'] = this.modifiedDate!.toUtc().toIso8601String();
@@ -342,6 +353,7 @@ class AutoTestApiResult {
         title: mapValueOfType<String>(json, r'title'),
         description: mapValueOfType<String>(json, r'description'),
         externalKey: mapValueOfType<String>(json, r'externalKey'),
+        autoTestCaseGlobalId: mapValueOfType<int>(json, r'autoTestCaseGlobalId'),
         modifiedDate: mapDateTime(json, r'modifiedDate', r''),
         modifiedById: mapValueOfType<String>(json, r'modifiedById'),
         lastTestRunId: mapValueOfType<String>(json, r'lastTestRunId'),

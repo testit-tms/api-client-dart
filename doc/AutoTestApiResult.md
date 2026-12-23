@@ -26,6 +26,7 @@ Name | Type | Description | Notes
 **title** | **String** |  | [optional] 
 **description** | **String** |  | [optional] 
 **externalKey** | **String** |  | [optional] 
+**autoTestCaseGlobalId** | **int** | Global identifier of the auto test case work item linked with the autotest | [optional] 
 **modifiedDate** | [**DateTime**](DateTime.md) |  | [optional] 
 **modifiedById** | **String** |  | [optional] 
 **lastTestRunId** | **String** |  | [optional] 

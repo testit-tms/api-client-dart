@@ -13,23 +13,29 @@ part of testit_api_client_dart;
 class ExternalFormFieldModel {
   /// Returns a new [ExternalFormFieldModel] instance.
   ExternalFormFieldModel({
+    required this.defaultValue,
     required this.isCustomValueAllowed,
+    required this.min,
+    required this.max,
     this.fieldId,
     this.fieldName,
     this.helpText,
     this.type,
     this.arrayValuesType,
-    this.defaultValue,
     this.autoCompleteUrl,
     this.controlType,
     this.minLength,
     this.maxLength,
     this.isRequired,
-    this.min,
-    this.max,
   });
 
+  Object? defaultValue;
+
   bool isCustomValueAllowed;
+
+  Object? min;
+
+  Object? max;
 
   String? fieldId;
 
@@ -41,8 +47,6 @@ class ExternalFormFieldModel {
 
   String? arrayValuesType;
 
-  Object? defaultValue;
-
   String? autoCompleteUrl;
 
   String? controlType;
@@ -53,51 +57,62 @@ class ExternalFormFieldModel {
 
   bool? isRequired;
 
-  Object? min;
-
-  Object? max;
-
   @override
   bool operator ==(Object other) => identical(this, other) || other is ExternalFormFieldModel &&
+    other.defaultValue == defaultValue &&
     other.isCustomValueAllowed == isCustomValueAllowed &&
+    other.min == min &&
+    other.max == max &&
     other.fieldId == fieldId &&
     other.fieldName == fieldName &&
     other.helpText == helpText &&
     other.type == type &&
     other.arrayValuesType == arrayValuesType &&
-    other.defaultValue == defaultValue &&
     other.autoCompleteUrl == autoCompleteUrl &&
     other.controlType == controlType &&
     other.minLength == minLength &&
     other.maxLength == maxLength &&
-    other.isRequired == isRequired &&
-    other.min == min &&
-    other.max == max;
+    other.isRequired == isRequired;
 
   @override
   int get hashCode =>
     // ignore: unnecessary_parenthesis
+    (defaultValue == null ? 0 : defaultValue!.hashCode) +
     (isCustomValueAllowed.hashCode) +
+    (min == null ? 0 : min!.hashCode) +
+    (max == null ? 0 : max!.hashCode) +
     (fieldId == null ? 0 : fieldId!.hashCode) +
     (fieldName == null ? 0 : fieldName!.hashCode) +
     (helpText == null ? 0 : helpText!.hashCode) +
     (type == null ? 0 : type!.hashCode) +
     (arrayValuesType == null ? 0 : arrayValuesType!.hashCode) +
-    (defaultValue == null ? 0 : defaultValue!.hashCode) +
     (autoCompleteUrl == null ? 0 : autoCompleteUrl!.hashCode) +
     (controlType == null ? 0 : controlType!.hashCode) +
     (minLength == null ? 0 : minLength!.hashCode) +
     (maxLength == null ? 0 : maxLength!.hashCode) +
-    (isRequired == null ? 0 : isRequired!.hashCode) +
-    (min == null ? 0 : min!.hashCode) +
-    (max == null ? 0 : max!.hashCode);
+    (isRequired == null ? 0 : isRequired!.hashCode);
 
   @override
-  String toString() => 'ExternalFormFieldModel[isCustomValueAllowed=$isCustomValueAllowed, fieldId=$fieldId, fieldName=$fieldName, helpText=$helpText, type=$type, arrayValuesType=$arrayValuesType, defaultValue=$defaultValue, autoCompleteUrl=$autoCompleteUrl, controlType=$controlType, minLength=$minLength, maxLength=$maxLength, isRequired=$isRequired, min=$min, max=$max]';
+  String toString() => 'ExternalFormFieldModel[defaultValue=$defaultValue, isCustomValueAllowed=$isCustomValueAllowed, min=$min, max=$max, fieldId=$fieldId, fieldName=$fieldName, helpText=$helpText, type=$type, arrayValuesType=$arrayValuesType, autoCompleteUrl=$autoCompleteUrl, controlType=$controlType, minLength=$minLength, maxLength=$maxLength, isRequired=$isRequired]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
+    if (this.defaultValue != null) {
+      json[r'defaultValue'] = this.defaultValue;
+    } else {
+      json[r'defaultValue'] = null;
+    }
       json[r'isCustomValueAllowed'] = this.isCustomValueAllowed;
+    if (this.min != null) {
+      json[r'min'] = this.min;
+    } else {
+      json[r'min'] = null;
+    }
+    if (this.max != null) {
+      json[r'max'] = this.max;
+    } else {
+      json[r'max'] = null;
+    }
     if (this.fieldId != null) {
       json[r'fieldId'] = this.fieldId;
     } else {
@@ -122,11 +137,6 @@ class ExternalFormFieldModel {
       json[r'arrayValuesType'] = this.arrayValuesType;
     } else {
       json[r'arrayValuesType'] = null;
-    }
-    if (this.defaultValue != null) {
-      json[r'defaultValue'] = this.defaultValue;
-    } else {
-      json[r'defaultValue'] = null;
     }
     if (this.autoCompleteUrl != null) {
       json[r'autoCompleteUrl'] = this.autoCompleteUrl;
@@ -153,16 +163,6 @@ class ExternalFormFieldModel {
     } else {
       json[r'isRequired'] = null;
     }
-    if (this.min != null) {
-      json[r'min'] = this.min;
-    } else {
-      json[r'min'] = null;
-    }
-    if (this.max != null) {
-      json[r'max'] = this.max;
-    } else {
-      json[r'max'] = null;
-    }
     return json;
   }
 
@@ -185,20 +185,20 @@ class ExternalFormFieldModel {
       }());
 
       return ExternalFormFieldModel(
+        defaultValue: mapValueOfType<Object>(json, r'defaultValue'),
         isCustomValueAllowed: mapValueOfType<bool>(json, r'isCustomValueAllowed')!,
+        min: mapValueOfType<Object>(json, r'min'),
+        max: mapValueOfType<Object>(json, r'max'),
         fieldId: mapValueOfType<String>(json, r'fieldId'),
         fieldName: mapValueOfType<String>(json, r'fieldName'),
         helpText: mapValueOfType<String>(json, r'helpText'),
         type: mapValueOfType<String>(json, r'type'),
         arrayValuesType: mapValueOfType<String>(json, r'arrayValuesType'),
-        defaultValue: mapValueOfType<Object>(json, r'defaultValue'),
         autoCompleteUrl: mapValueOfType<String>(json, r'autoCompleteUrl'),
         controlType: mapValueOfType<String>(json, r'controlType'),
         minLength: mapValueOfType<double>(json, r'minLength'),
         maxLength: mapValueOfType<double>(json, r'maxLength'),
         isRequired: mapValueOfType<bool>(json, r'isRequired'),
-        min: mapValueOfType<Object>(json, r'min'),
-        max: mapValueOfType<Object>(json, r'max'),
       );
     }
     return null;
@@ -246,7 +246,10 @@ class ExternalFormFieldModel {
 
   /// The list of required keys that must be present in a JSON.
   static const requiredKeys = <String>{
+    'defaultValue',
     'isCustomValueAllowed',
+    'min',
+    'max',
   };
 }
 

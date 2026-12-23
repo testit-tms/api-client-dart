@@ -17,8 +17,10 @@ class UserNameApiResult {
     this.name,
   });
 
+  /// Identifier of the user.
   String id;
 
+  /// Name of the user. Absent when the user is not found.
   String? name;
 
   @override

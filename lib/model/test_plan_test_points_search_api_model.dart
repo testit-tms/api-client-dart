@@ -36,6 +36,7 @@ class TestPlanTestPointsSearchApiModel {
     this.workItemCreatedByIds = const [],
     this.workItemModifiedDate,
     this.workItemModifiedByIds = const [],
+    this.inquiryFilter,
   });
 
   /// Specifies a test point test suite IDs to search for
@@ -107,6 +108,9 @@ class TestPlanTestPointsSearchApiModel {
   /// Specifies a work item last editor IDs to search for
   List<String>? workItemModifiedByIds;
 
+  /// Specifies inquiry filter over result.
+  IFilter? inquiryFilter;
+
   @override
   bool operator ==(Object other) => identical(this, other) || other is TestPlanTestPointsSearchApiModel &&
     _deepEquality.equals(other.testSuiteIds, testSuiteIds) &&
@@ -131,7 +135,8 @@ class TestPlanTestPointsSearchApiModel {
     other.workItemCreatedDate == workItemCreatedDate &&
     _deepEquality.equals(other.workItemCreatedByIds, workItemCreatedByIds) &&
     other.workItemModifiedDate == workItemModifiedDate &&
-    _deepEquality.equals(other.workItemModifiedByIds, workItemModifiedByIds);
+    _deepEquality.equals(other.workItemModifiedByIds, workItemModifiedByIds) &&
+    other.inquiryFilter == inquiryFilter;
 
   @override
   int get hashCode =>
@@ -158,10 +163,11 @@ class TestPlanTestPointsSearchApiModel {
     (workItemCreatedDate == null ? 0 : workItemCreatedDate!.hashCode) +
     (workItemCreatedByIds == null ? 0 : workItemCreatedByIds!.hashCode) +
     (workItemModifiedDate == null ? 0 : workItemModifiedDate!.hashCode) +
-    (workItemModifiedByIds == null ? 0 : workItemModifiedByIds!.hashCode);
+    (workItemModifiedByIds == null ? 0 : workItemModifiedByIds!.hashCode) +
+    (inquiryFilter == null ? 0 : inquiryFilter!.hashCode);
 
   @override
-  String toString() => 'TestPlanTestPointsSearchApiModel[testSuiteIds=$testSuiteIds, workItemGlobalIds=$workItemGlobalIds, workItemMedianDuration=$workItemMedianDuration, statuses=$statuses, statusCodes=$statusCodes, priorities=$priorities, isAutomated=$isAutomated, name=$name, configurationIds=$configurationIds, testerIds=$testerIds, duration=$duration, sectionIds=$sectionIds, createdDate=$createdDate, createdByIds=$createdByIds, modifiedDate=$modifiedDate, modifiedByIds=$modifiedByIds, tags=$tags, excludeTags=$excludeTags, attributes=$attributes, workItemCreatedDate=$workItemCreatedDate, workItemCreatedByIds=$workItemCreatedByIds, workItemModifiedDate=$workItemModifiedDate, workItemModifiedByIds=$workItemModifiedByIds]';
+  String toString() => 'TestPlanTestPointsSearchApiModel[testSuiteIds=$testSuiteIds, workItemGlobalIds=$workItemGlobalIds, workItemMedianDuration=$workItemMedianDuration, statuses=$statuses, statusCodes=$statusCodes, priorities=$priorities, isAutomated=$isAutomated, name=$name, configurationIds=$configurationIds, testerIds=$testerIds, duration=$duration, sectionIds=$sectionIds, createdDate=$createdDate, createdByIds=$createdByIds, modifiedDate=$modifiedDate, modifiedByIds=$modifiedByIds, tags=$tags, excludeTags=$excludeTags, attributes=$attributes, workItemCreatedDate=$workItemCreatedDate, workItemCreatedByIds=$workItemCreatedByIds, workItemModifiedDate=$workItemModifiedDate, workItemModifiedByIds=$workItemModifiedByIds, inquiryFilter=$inquiryFilter]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
@@ -280,6 +286,11 @@ class TestPlanTestPointsSearchApiModel {
     } else {
       json[r'workItemModifiedByIds'] = null;
     }
+    if (this.inquiryFilter != null) {
+      json[r'inquiryFilter'] = this.inquiryFilter;
+    } else {
+      json[r'inquiryFilter'] = null;
+    }
     return json;
   }
 
@@ -351,6 +362,7 @@ class TestPlanTestPointsSearchApiModel {
         workItemModifiedByIds: json[r'workItemModifiedByIds'] is Iterable
             ? (json[r'workItemModifiedByIds'] as Iterable).cast<String>().toList(growable: false)
             : const [],
+        inquiryFilter: IFilter.fromJson(json[r'inquiryFilter']),
       );
     }
     return null;

@@ -8,7 +8,7 @@ import 'package:testit_api_client_dart/api.dart';
 ## Properties
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**value** | [**Object**](.md) |  | [optional] 
+**value** | [**Object**](.md) |  | 
 **path** | **String** |  | [optional] 
 **op** | **String** |  | [optional] 
 **from** | **String** |  | [optional] 

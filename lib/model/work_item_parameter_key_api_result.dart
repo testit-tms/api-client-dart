@@ -14,25 +14,32 @@ class WorkItemParameterKeyApiResult {
   /// Returns a new [WorkItemParameterKeyApiResult] instance.
   WorkItemParameterKeyApiResult({
     required this.id,
+    required this.isDeleted,
   });
 
   String id;
 
+  /// Indicates that the parameter is deleted
+  bool isDeleted;
+
   @override
   bool operator ==(Object other) => identical(this, other) || other is WorkItemParameterKeyApiResult &&
-    other.id == id;
+    other.id == id &&
+    other.isDeleted == isDeleted;
 
   @override
   int get hashCode =>
     // ignore: unnecessary_parenthesis
-    (id.hashCode);
+    (id.hashCode) +
+    (isDeleted.hashCode);
 
   @override
-  String toString() => 'WorkItemParameterKeyApiResult[id=$id]';
+  String toString() => 'WorkItemParameterKeyApiResult[id=$id, isDeleted=$isDeleted]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
       json[r'id'] = this.id;
+      json[r'isDeleted'] = this.isDeleted;
     return json;
   }
 
@@ -56,6 +63,7 @@ class WorkItemParameterKeyApiResult {
 
       return WorkItemParameterKeyApiResult(
         id: mapValueOfType<String>(json, r'id')!,
+        isDeleted: mapValueOfType<bool>(json, r'isDeleted')!,
       );
     }
     return null;
@@ -104,6 +112,7 @@ class WorkItemParameterKeyApiResult {
   /// The list of required keys that must be present in a JSON.
   static const requiredKeys = <String>{
     'id',
+    'isDeleted',
   };
 }
 

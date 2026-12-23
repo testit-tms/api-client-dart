@@ -21,17 +21,22 @@ class TestStatusApiResult {
     this.description,
   });
 
+  /// Identifier of the test status.
   String id;
 
+  /// Name of the test status.
   String name;
 
-  /// Collection of possible status types
+  /// Type of the test status.
   TestStatusApiType type;
 
+  /// Indicates whether the test status is a system one.
   bool isSystem;
 
+  /// Code of the test status.
   String code;
 
+  /// Description of the test status.
   String? description;
 
   @override

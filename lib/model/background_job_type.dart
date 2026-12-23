@@ -43,6 +43,9 @@ class BackgroundJobType {
   static const copySections = BackgroundJobType._(r'CopySections');
   static const deleteSection = BackgroundJobType._(r'DeleteSection');
   static const importAutoTestsReport = BackgroundJobType._(r'ImportAutoTestsReport');
+  static const analyzeAutoTestLayers = BackgroundJobType._(r'AnalyzeAutoTestLayers');
+  static const actualizeWorkItemIterations = BackgroundJobType._(r'ActualizeWorkItemIterations');
+  static const actualizeWorkItemParameters = BackgroundJobType._(r'ActualizeWorkItemParameters');
 
   /// List of all possible values in this [enum][BackgroundJobType].
   static const values = <BackgroundJobType>[
@@ -66,6 +69,9 @@ class BackgroundJobType {
     copySections,
     deleteSection,
     importAutoTestsReport,
+    analyzeAutoTestLayers,
+    actualizeWorkItemIterations,
+    actualizeWorkItemParameters,
   ];
 
   static BackgroundJobType? fromJson(dynamic value) => BackgroundJobTypeTypeTransformer().decode(value);
@@ -124,6 +130,9 @@ class BackgroundJobTypeTypeTransformer {
         case r'CopySections': return BackgroundJobType.copySections;
         case r'DeleteSection': return BackgroundJobType.deleteSection;
         case r'ImportAutoTestsReport': return BackgroundJobType.importAutoTestsReport;
+        case r'AnalyzeAutoTestLayers': return BackgroundJobType.analyzeAutoTestLayers;
+        case r'ActualizeWorkItemIterations': return BackgroundJobType.actualizeWorkItemIterations;
+        case r'ActualizeWorkItemParameters': return BackgroundJobType.actualizeWorkItemParameters;
         default:
           if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');

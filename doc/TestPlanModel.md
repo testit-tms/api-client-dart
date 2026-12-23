@@ -24,6 +24,8 @@ Name | Type | Description | Notes
 **lockedDate** | [**DateTime**](DateTime.md) |  | [optional] 
 **lockedById** | **String** |  | [optional] 
 **tags** | [**List<TagModel>**](TagModel.md) |  | [optional] [default to const []]
+**url** | **String** |  | [optional] 
+**bindDefectsToExternalIssueEnabled** | **bool** | Null does not change the setting, false disables the linking | [optional] 
 **startDate** | [**DateTime**](DateTime.md) | Used for analytics | [optional] 
 **endDate** | [**DateTime**](DateTime.md) | Used for analytics | [optional] 
 **description** | **String** |  | [optional] 

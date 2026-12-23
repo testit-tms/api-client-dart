@@ -131,7 +131,7 @@ class ParametersApi {
   ///
   /// Parameters:
   ///
-  /// * [Set<String>] parameterKeyIds:
+  /// * [Set<String>] workItemParameterIds:
   ///
   /// * [String] name:
   ///
@@ -153,7 +153,7 @@ class ParametersApi {
   ///
   /// * [String] searchValue:
   ///   Value for searching
-  Future<Response> apiV2ParametersGroupsGetWithHttpInfo({ Set<String>? parameterKeyIds, String? name, bool? isDeleted, List<String>? projectIds, int? skip, int? take, String? orderBy, String? searchField, String? searchValue, }) async {
+  Future<Response> apiV2ParametersGroupsGetWithHttpInfo({ Set<String>? workItemParameterIds, String? name, bool? isDeleted, List<String>? projectIds, int? skip, int? take, String? orderBy, String? searchField, String? searchValue, }) async {
     // ignore: prefer_const_declarations
     final path = r'/api/v2/parameters/groups';
 
@@ -164,8 +164,8 @@ class ParametersApi {
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    if (parameterKeyIds != null) {
-      queryParams.addAll(_queryParams('multi', 'parameterKeyIds', parameterKeyIds));
+    if (workItemParameterIds != null) {
+      queryParams.addAll(_queryParams('multi', 'workItemParameterIds', workItemParameterIds));
     }
     if (name != null) {
       queryParams.addAll(_queryParams('', 'name', name));
@@ -212,7 +212,7 @@ class ParametersApi {
   ///
   /// Parameters:
   ///
-  /// * [Set<String>] parameterKeyIds:
+  /// * [Set<String>] workItemParameterIds:
   ///
   /// * [String] name:
   ///
@@ -234,8 +234,8 @@ class ParametersApi {
   ///
   /// * [String] searchValue:
   ///   Value for searching
-  Future<List<ParameterGroupApiResult>?> apiV2ParametersGroupsGet({ Set<String>? parameterKeyIds, String? name, bool? isDeleted, List<String>? projectIds, int? skip, int? take, String? orderBy, String? searchField, String? searchValue, }) async {
-    final response = await apiV2ParametersGroupsGetWithHttpInfo( parameterKeyIds: parameterKeyIds, name: name, isDeleted: isDeleted, projectIds: projectIds, skip: skip, take: take, orderBy: orderBy, searchField: searchField, searchValue: searchValue, );
+  Future<List<ParameterGroupApiResult>?> apiV2ParametersGroupsGet({ Set<String>? workItemParameterIds, String? name, bool? isDeleted, List<String>? projectIds, int? skip, int? take, String? orderBy, String? searchField, String? searchValue, }) async {
+    final response = await apiV2ParametersGroupsGetWithHttpInfo( workItemParameterIds: workItemParameterIds, name: name, isDeleted: isDeleted, projectIds: projectIds, skip: skip, take: take, orderBy: orderBy, searchField: searchField, searchValue: searchValue, );
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }

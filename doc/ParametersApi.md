@@ -128,7 +128,7 @@ void (empty response body)
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **apiV2ParametersGroupsGet**
-> List<ParameterGroupApiResult> apiV2ParametersGroupsGet(parameterKeyIds, name, isDeleted, projectIds, skip, take, orderBy, searchField, searchValue)
+> List<ParameterGroupApiResult> apiV2ParametersGroupsGet(workItemParameterIds, name, isDeleted, projectIds, skip, take, orderBy, searchField, searchValue)
 
 Get parameters as group
 
@@ -147,7 +147,7 @@ import 'package:testit_api_client_dart/api.dart';
 //defaultApiClient.getAuthentication<ApiKeyAuth>('Identity.Application').apiKeyPrefix = 'Bearer';
 
 final api_instance = ParametersApi();
-final parameterKeyIds = []; // Set<String> | 
+final workItemParameterIds = []; // Set<String> | 
 final name = name_example; // String | 
 final isDeleted = true; // bool | 
 final projectIds = []; // List<String> | 
@@ -158,7 +158,7 @@ final searchField = searchField_example; // String | Property name for searching
 final searchValue = searchValue_example; // String | Value for searching
 
 try {
-    final result = api_instance.apiV2ParametersGroupsGet(parameterKeyIds, name, isDeleted, projectIds, skip, take, orderBy, searchField, searchValue);
+    final result = api_instance.apiV2ParametersGroupsGet(workItemParameterIds, name, isDeleted, projectIds, skip, take, orderBy, searchField, searchValue);
     print(result);
 } catch (e) {
     print('Exception when calling ParametersApi->apiV2ParametersGroupsGet: $e\n');
@@ -169,7 +169,7 @@ try {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **parameterKeyIds** | [**Set<String>**](String.md)|  | [optional] [default to const {}]
+ **workItemParameterIds** | [**Set<String>**](String.md)|  | [optional] [default to const {}]
  **name** | **String**|  | [optional] 
  **isDeleted** | **bool**|  | [optional] 
  **projectIds** | [**List<String>**](String.md)|  | [optional] [default to const []]

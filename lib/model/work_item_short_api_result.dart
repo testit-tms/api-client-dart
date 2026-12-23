@@ -88,7 +88,7 @@ class WorkItemShortApiResult {
   /// Flag determining whether Work Item is deleted
   bool isDeleted;
 
-  /// Set of iterations related to Work Item
+  /// Set of iterations related to Work Item. Incomplete in search responses (ids only / may be empty). Use GET work item by id for full iterations.
   List<IterationApiResult> iterations;
 
   /// Set of links related to Work Item

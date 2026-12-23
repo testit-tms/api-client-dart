@@ -34,6 +34,7 @@ class WorkItemChangedFieldsViewModel {
     required this.parentId,
     this.name,
     this.description,
+    this.relatedWorkItems,
   });
 
   BooleanChangedFieldViewModel isDeleted;
@@ -78,6 +79,8 @@ class WorkItemChangedFieldsViewModel {
 
   StringChangedFieldWithDiffsViewModel? description;
 
+  RelatedWorkItemChangeViewModelArrayChangedFieldViewModel? relatedWorkItems;
+
   @override
   bool operator ==(Object other) => identical(this, other) || other is WorkItemChangedFieldsViewModel &&
     other.isDeleted == isDeleted &&
@@ -100,7 +103,8 @@ class WorkItemChangedFieldsViewModel {
     other.entityTypeName == entityTypeName &&
     other.parentId == parentId &&
     other.name == name &&
-    other.description == description;
+    other.description == description &&
+    other.relatedWorkItems == relatedWorkItems;
 
   @override
   int get hashCode =>
@@ -125,10 +129,11 @@ class WorkItemChangedFieldsViewModel {
     (entityTypeName.hashCode) +
     (parentId.hashCode) +
     (name == null ? 0 : name!.hashCode) +
-    (description == null ? 0 : description!.hashCode);
+    (description == null ? 0 : description!.hashCode) +
+    (relatedWorkItems == null ? 0 : relatedWorkItems!.hashCode);
 
   @override
-  String toString() => 'WorkItemChangedFieldsViewModel[isDeleted=$isDeleted, projectId=$projectId, isAutomated=$isAutomated, sectionId=$sectionId, state=$state, priority=$priority, duration=$duration, attributes=$attributes, steps=$steps, preconditionSteps=$preconditionSteps, postconditionSteps=$postconditionSteps, autoTests=$autoTests, attachments=$attachments, tags=$tags, links=$links, globalId=$globalId, versionNumber=$versionNumber, entityTypeName=$entityTypeName, parentId=$parentId, name=$name, description=$description]';
+  String toString() => 'WorkItemChangedFieldsViewModel[isDeleted=$isDeleted, projectId=$projectId, isAutomated=$isAutomated, sectionId=$sectionId, state=$state, priority=$priority, duration=$duration, attributes=$attributes, steps=$steps, preconditionSteps=$preconditionSteps, postconditionSteps=$postconditionSteps, autoTests=$autoTests, attachments=$attachments, tags=$tags, links=$links, globalId=$globalId, versionNumber=$versionNumber, entityTypeName=$entityTypeName, parentId=$parentId, name=$name, description=$description, relatedWorkItems=$relatedWorkItems]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
@@ -160,6 +165,11 @@ class WorkItemChangedFieldsViewModel {
       json[r'description'] = this.description;
     } else {
       json[r'description'] = null;
+    }
+    if (this.relatedWorkItems != null) {
+      json[r'relatedWorkItems'] = this.relatedWorkItems;
+    } else {
+      json[r'relatedWorkItems'] = null;
     }
     return json;
   }
@@ -204,6 +214,7 @@ class WorkItemChangedFieldsViewModel {
         parentId: GuidNullableChangedFieldViewModel.fromJson(json[r'parentId'])!,
         name: StringChangedFieldWithDiffsViewModel.fromJson(json[r'name']),
         description: StringChangedFieldWithDiffsViewModel.fromJson(json[r'description']),
+        relatedWorkItems: RelatedWorkItemChangeViewModelArrayChangedFieldViewModel.fromJson(json[r'relatedWorkItems']),
       );
     }
     return null;

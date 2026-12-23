@@ -13,13 +13,10 @@ part of testit_api_client_dart;
 class FailureCategoryGroupApiResult {
   /// Returns a new [FailureCategoryGroupApiResult] instance.
   FailureCategoryGroupApiResult({
+    required this.fieldValue,
+    required this.displayFieldValue,
     required this.count,
-    this.fieldValue,
-    this.displayFieldValue,
   });
-
-  /// Group entries count
-  int count;
 
   /// Group field value
   Object? fieldValue;
@@ -27,25 +24,27 @@ class FailureCategoryGroupApiResult {
   /// Group display field value
   Object? displayFieldValue;
 
+  /// Group entries count
+  int count;
+
   @override
   bool operator ==(Object other) => identical(this, other) || other is FailureCategoryGroupApiResult &&
-    other.count == count &&
     other.fieldValue == fieldValue &&
-    other.displayFieldValue == displayFieldValue;
+    other.displayFieldValue == displayFieldValue &&
+    other.count == count;
 
   @override
   int get hashCode =>
     // ignore: unnecessary_parenthesis
-    (count.hashCode) +
     (fieldValue == null ? 0 : fieldValue!.hashCode) +
-    (displayFieldValue == null ? 0 : displayFieldValue!.hashCode);
+    (displayFieldValue == null ? 0 : displayFieldValue!.hashCode) +
+    (count.hashCode);
 
   @override
-  String toString() => 'FailureCategoryGroupApiResult[count=$count, fieldValue=$fieldValue, displayFieldValue=$displayFieldValue]';
+  String toString() => 'FailureCategoryGroupApiResult[fieldValue=$fieldValue, displayFieldValue=$displayFieldValue, count=$count]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'count'] = this.count;
     if (this.fieldValue != null) {
       json[r'fieldValue'] = this.fieldValue;
     } else {
@@ -56,6 +55,7 @@ class FailureCategoryGroupApiResult {
     } else {
       json[r'displayFieldValue'] = null;
     }
+      json[r'count'] = this.count;
     return json;
   }
 
@@ -78,9 +78,9 @@ class FailureCategoryGroupApiResult {
       }());
 
       return FailureCategoryGroupApiResult(
-        count: mapValueOfType<int>(json, r'count')!,
         fieldValue: mapValueOfType<Object>(json, r'fieldValue'),
         displayFieldValue: mapValueOfType<Object>(json, r'displayFieldValue'),
+        count: mapValueOfType<int>(json, r'count')!,
       );
     }
     return null;
@@ -128,6 +128,8 @@ class FailureCategoryGroupApiResult {
 
   /// The list of required keys that must be present in a JSON.
   static const requiredKeys = <String>{
+    'fieldValue',
+    'displayFieldValue',
     'count',
   };
 }

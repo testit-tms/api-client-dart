@@ -9,8 +9,6 @@ All URIs are relative to *http://localhost*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
-[**addTestPointsWithSections**](TestPlansApi.md#addtestpointswithsections) | **POST** /api/v2/testPlans/{id}/test-points/withSections | Add test-points to TestPlan with sections
-[**addWorkItemsWithSections**](TestPlansApi.md#addworkitemswithsections) | **POST** /api/v2/testPlans/{id}/workItems/withSections | Add WorkItems to TestPlan with Sections as TestSuites
 [**apiV2TestPlansIdAnalyticsGet**](TestPlansApi.md#apiv2testplansidanalyticsget) | **GET** /api/v2/testPlans/{id}/analytics | Get analytics by TestPlan
 [**apiV2TestPlansIdAutobalancePost**](TestPlansApi.md#apiv2testplansidautobalancepost) | **POST** /api/v2/testPlans/{id}/autobalance | Distribute test points between the users
 [**apiV2TestPlansIdConfigurationsGet**](TestPlansApi.md#apiv2testplansidconfigurationsget) | **GET** /api/v2/testPlans/{id}/configurations | Get TestPlan configurations
@@ -20,7 +18,6 @@ Method | HTTP request | Description
 [**apiV2TestPlansIdLinksGet**](TestPlansApi.md#apiv2testplansidlinksget) | **GET** /api/v2/testPlans/{id}/links | Get Links of TestPlan
 [**apiV2TestPlansIdPatch**](TestPlansApi.md#apiv2testplansidpatch) | **PATCH** /api/v2/testPlans/{id} | Patch test plan
 [**apiV2TestPlansIdSummariesGet**](TestPlansApi.md#apiv2testplansidsummariesget) | **GET** /api/v2/testPlans/{id}/summaries | Get summary by TestPlan
-[**apiV2TestPlansIdTestPointsLastResultsGet**](TestPlansApi.md#apiv2testplansidtestpointslastresultsget) | **GET** /api/v2/testPlans/{id}/testPoints/lastResults | Get TestPoints with last result from TestPlan
 [**apiV2TestPlansIdTestPointsResetPost**](TestPlansApi.md#apiv2testplansidtestpointsresetpost) | **POST** /api/v2/testPlans/{id}/testPoints/reset | Reset TestPoints status of TestPlan
 [**apiV2TestPlansIdTestPointsTesterDelete**](TestPlansApi.md#apiv2testplansidtestpointstesterdelete) | **DELETE** /api/v2/testPlans/{id}/testPoints/tester | Unassign users from multiple test points
 [**apiV2TestPlansIdTestPointsTesterUserIdPost**](TestPlansApi.md#apiv2testplansidtestpointstesteruseridpost) | **POST** /api/v2/testPlans/{id}/testPoints/tester/{userId} | Assign user as a tester to multiple test points
@@ -41,108 +38,6 @@ Method | HTTP request | Description
 [**start**](TestPlansApi.md#start) | **POST** /api/v2/testPlans/{id}/start | Start TestPlan
 [**updateTestPlan**](TestPlansApi.md#updatetestplan) | **PUT** /api/v2/testPlans | Update TestPlan
 
-
-# **addTestPointsWithSections**
-> addTestPointsWithSections(id, workItemSelectModel)
-
-Add test-points to TestPlan with sections
-
-### Example
-```dart
-import 'package:testit_api_client_dart/api.dart';
-// TODO Configure API key authorization: PrivateToken
-//defaultApiClient.getAuthentication<ApiKeyAuth>('PrivateToken').apiKey = 'YOUR_API_KEY';
-// uncomment below to setup prefix (e.g. Bearer) for API key, if needed
-//defaultApiClient.getAuthentication<ApiKeyAuth>('PrivateToken').apiKeyPrefix = 'Bearer';
-// TODO Configure API key authorization: Identity.Application
-//defaultApiClient.getAuthentication<ApiKeyAuth>('Identity.Application').apiKey = 'YOUR_API_KEY';
-// uncomment below to setup prefix (e.g. Bearer) for API key, if needed
-//defaultApiClient.getAuthentication<ApiKeyAuth>('Identity.Application').apiKeyPrefix = 'Bearer';
-
-final api_instance = TestPlansApi();
-final id = 3fa85f64-5717-4562-b3fc-2c963f66afa6; // String | Test plan internal (guid format) or global (int format) identifier
-final workItemSelectModel = WorkItemSelectModel(); // WorkItemSelectModel | Filter object to retrieve work items for test-suite's project
-
-try {
-    api_instance.addTestPointsWithSections(id, workItemSelectModel);
-} catch (e) {
-    print('Exception when calling TestPlansApi->addTestPointsWithSections: $e\n');
-}
-```
-
-### Parameters
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
- **id** | **String**| Test plan internal (guid format) or global (int format) identifier | 
- **workItemSelectModel** | [**WorkItemSelectModel**](WorkItemSelectModel.md)| Filter object to retrieve work items for test-suite's project | [optional] 
-
-### Return type
-
-void (empty response body)
-
-### Authorization
-
-[PrivateToken](../README.md#PrivateToken), [Identity.Application](../README.md#Identity.Application)
-
-### HTTP request headers
-
- - **Content-Type**: application/json
- - **Accept**: application/json
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
-
-# **addWorkItemsWithSections**
-> addWorkItemsWithSections(id, requestBody)
-
-Add WorkItems to TestPlan with Sections as TestSuites
-
- Use case  User sets TestPlan identifier  User sets WorkItem identifiers (listed in request example)  User runs method execution  System added WorkItems and Sections to TestPlan  System returns no content response
-
-### Example
-```dart
-import 'package:testit_api_client_dart/api.dart';
-// TODO Configure API key authorization: PrivateToken
-//defaultApiClient.getAuthentication<ApiKeyAuth>('PrivateToken').apiKey = 'YOUR_API_KEY';
-// uncomment below to setup prefix (e.g. Bearer) for API key, if needed
-//defaultApiClient.getAuthentication<ApiKeyAuth>('PrivateToken').apiKeyPrefix = 'Bearer';
-// TODO Configure API key authorization: Identity.Application
-//defaultApiClient.getAuthentication<ApiKeyAuth>('Identity.Application').apiKey = 'YOUR_API_KEY';
-// uncomment below to setup prefix (e.g. Bearer) for API key, if needed
-//defaultApiClient.getAuthentication<ApiKeyAuth>('Identity.Application').apiKeyPrefix = 'Bearer';
-
-final api_instance = TestPlansApi();
-final id = 3fa85f64-5717-4562-b3fc-2c963f66afa6; // String | Test plan internal (guid format) or global (int format) identifier
-final requestBody = [Set<String>()]; // Set<String> | 
-
-try {
-    api_instance.addWorkItemsWithSections(id, requestBody);
-} catch (e) {
-    print('Exception when calling TestPlansApi->addWorkItemsWithSections: $e\n');
-}
-```
-
-### Parameters
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
- **id** | **String**| Test plan internal (guid format) or global (int format) identifier | 
- **requestBody** | [**Set<String>**](String.md)|  | [optional] 
-
-### Return type
-
-void (empty response body)
-
-### Authorization
-
-[PrivateToken](../README.md#PrivateToken), [Identity.Application](../README.md#Identity.Application)
-
-### HTTP request headers
-
- - **Content-Type**: application/json
- - **Accept**: application/json
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **apiV2TestPlansIdAnalyticsGet**
 > TestPointAnalyticResult apiV2TestPlansIdAnalyticsGet(id)
@@ -630,69 +525,6 @@ Name | Type | Description  | Notes
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
-# **apiV2TestPlansIdTestPointsLastResultsGet**
-> List<TestPointWithLastResultResponseModel> apiV2TestPlansIdTestPointsLastResultsGet(id, testerId, skip, take, orderBy, searchField, searchValue)
-
-Get TestPoints with last result from TestPlan
-
- Use case  User sets test plan identifier  User sets filter (listed in request example)  User runs method execution  System return test points with last result from test plan
-
-### Example
-```dart
-import 'package:testit_api_client_dart/api.dart';
-// TODO Configure API key authorization: PrivateToken
-//defaultApiClient.getAuthentication<ApiKeyAuth>('PrivateToken').apiKey = 'YOUR_API_KEY';
-// uncomment below to setup prefix (e.g. Bearer) for API key, if needed
-//defaultApiClient.getAuthentication<ApiKeyAuth>('PrivateToken').apiKeyPrefix = 'Bearer';
-// TODO Configure API key authorization: Identity.Application
-//defaultApiClient.getAuthentication<ApiKeyAuth>('Identity.Application').apiKey = 'YOUR_API_KEY';
-// uncomment below to setup prefix (e.g. Bearer) for API key, if needed
-//defaultApiClient.getAuthentication<ApiKeyAuth>('Identity.Application').apiKeyPrefix = 'Bearer';
-
-final api_instance = TestPlansApi();
-final id = 3fa85f64-5717-4562-b3fc-2c963f66afa6; // String | Test plan internal (guid format) or global (int format) identifier
-final testerId = 38400000-8cf0-11bd-b23e-10b96e4ef00d; // String | 
-final skip = 56; // int | Amount of items to be skipped (offset)
-final take = 56; // int | Amount of items to be taken (limit)
-final orderBy = orderBy_example; // String | SQL-like  ORDER BY statement (column1 ASC|DESC , column2 ASC|DESC)
-final searchField = searchField_example; // String | Property name for searching
-final searchValue = searchValue_example; // String | Value for searching
-
-try {
-    final result = api_instance.apiV2TestPlansIdTestPointsLastResultsGet(id, testerId, skip, take, orderBy, searchField, searchValue);
-    print(result);
-} catch (e) {
-    print('Exception when calling TestPlansApi->apiV2TestPlansIdTestPointsLastResultsGet: $e\n');
-}
-```
-
-### Parameters
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
- **id** | **String**| Test plan internal (guid format) or global (int format) identifier | 
- **testerId** | **String**|  | [optional] 
- **skip** | **int**| Amount of items to be skipped (offset) | [optional] 
- **take** | **int**| Amount of items to be taken (limit) | [optional] 
- **orderBy** | **String**| SQL-like  ORDER BY statement (column1 ASC|DESC , column2 ASC|DESC) | [optional] 
- **searchField** | **String**| Property name for searching | [optional] 
- **searchValue** | **String**| Value for searching | [optional] 
-
-### Return type
-
-[**List<TestPointWithLastResultResponseModel>**](TestPointWithLastResultResponseModel.md)
-
-### Authorization
-
-[PrivateToken](../README.md#PrivateToken), [Identity.Application](../README.md#Identity.Application)
-
-### HTTP request headers
-
- - **Content-Type**: Not defined
- - **Accept**: application/json
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
-
 # **apiV2TestPlansIdTestPointsResetPost**
 > apiV2TestPlansIdTestPointsResetPost(id, requestBody)
 
@@ -1133,11 +965,11 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **clone**
-> TestPlanModel clone(id)
+> TestPlanModel clone(id, cloneTestPlanApiModel)
 
 Clone TestPlan
 
- Use case  User sets test plan identifier  User runs method execution  System clones test plan  System returns test plan (listed in response example)
+ Use case  User sets test plan identifier  User chooses whether to keep assigned testers  User runs method execution  System clones test plan  System returns test plan (listed in response example)
 
 ### Example
 ```dart
@@ -1153,9 +985,10 @@ import 'package:testit_api_client_dart/api.dart';
 
 final api_instance = TestPlansApi();
 final id = 3fa85f64-5717-4562-b3fc-2c963f66afa6; // String | Test plan internal (guid format) or global (int format) identifier
+final cloneTestPlanApiModel = CloneTestPlanApiModel(); // CloneTestPlanApiModel | Clone options. An empty body keeps the previous behavior — testers of the copy are reset
 
 try {
-    final result = api_instance.clone(id);
+    final result = api_instance.clone(id, cloneTestPlanApiModel);
     print(result);
 } catch (e) {
     print('Exception when calling TestPlansApi->clone: $e\n');
@@ -1167,6 +1000,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**| Test plan internal (guid format) or global (int format) identifier | 
+ **cloneTestPlanApiModel** | [**CloneTestPlanApiModel**](CloneTestPlanApiModel.md)| Clone options. An empty body keeps the previous behavior — testers of the copy are reset | [optional] 
 
 ### Return type
 
@@ -1178,7 +1012,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)

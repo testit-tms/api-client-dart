@@ -13,7 +13,7 @@ part of testit_api_client_dart;
 class ProjectExternalServiceSettingsApiResult {
   /// Returns a new [ProjectExternalServiceSettingsApiResult] instance.
   ProjectExternalServiceSettingsApiResult({
-    this.settings,
+    required this.settings,
   });
 
   /// External service settings
@@ -108,6 +108,7 @@ class ProjectExternalServiceSettingsApiResult {
 
   /// The list of required keys that must be present in a JSON.
   static const requiredKeys = <String>{
+    'settings',
   };
 }
 

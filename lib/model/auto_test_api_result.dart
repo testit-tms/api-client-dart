@@ -44,7 +44,6 @@ class AutoTestApiResult {
     this.links = const [],
     this.labels = const [],
     this.tags = const [],
-    this.manualTestId,
   });
 
   String id;
@@ -110,8 +109,6 @@ class AutoTestApiResult {
 
   List<String>? tags;
 
-  String? manualTestId;
-
   @override
   bool operator ==(Object other) => identical(this, other) || other is AutoTestApiResult &&
     other.id == id &&
@@ -144,8 +141,7 @@ class AutoTestApiResult {
     other.layer == layer &&
     _deepEquality.equals(other.links, links) &&
     _deepEquality.equals(other.labels, labels) &&
-    _deepEquality.equals(other.tags, tags) &&
-    other.manualTestId == manualTestId;
+    _deepEquality.equals(other.tags, tags);
 
   @override
   int get hashCode =>
@@ -180,11 +176,10 @@ class AutoTestApiResult {
     (layer == null ? 0 : layer!.hashCode) +
     (links == null ? 0 : links!.hashCode) +
     (labels == null ? 0 : labels!.hashCode) +
-    (tags == null ? 0 : tags!.hashCode) +
-    (manualTestId == null ? 0 : manualTestId!.hashCode);
+    (tags == null ? 0 : tags!.hashCode);
 
   @override
-  String toString() => 'AutoTestApiResult[id=$id, projectId=$projectId, name=$name, isFlaky=$isFlaky, globalId=$globalId, isDeleted=$isDeleted, mustBeApproved=$mustBeApproved, createdDate=$createdDate, createdById=$createdById, externalId=$externalId, namespace=$namespace, classname=$classname, steps=$steps, setup=$setup, teardown=$teardown, title=$title, description=$description, externalKey=$externalKey, modifiedDate=$modifiedDate, modifiedById=$modifiedById, lastTestRunId=$lastTestRunId, lastTestRunName=$lastTestRunName, lastTestResultId=$lastTestResultId, lastTestResultConfiguration=$lastTestResultConfiguration, lastTestResultOutcome=$lastTestResultOutcome, lastTestResultStatus=$lastTestResultStatus, stabilityPercentage=$stabilityPercentage, layer=$layer, links=$links, labels=$labels, tags=$tags, manualTestId=$manualTestId]';
+  String toString() => 'AutoTestApiResult[id=$id, projectId=$projectId, name=$name, isFlaky=$isFlaky, globalId=$globalId, isDeleted=$isDeleted, mustBeApproved=$mustBeApproved, createdDate=$createdDate, createdById=$createdById, externalId=$externalId, namespace=$namespace, classname=$classname, steps=$steps, setup=$setup, teardown=$teardown, title=$title, description=$description, externalKey=$externalKey, modifiedDate=$modifiedDate, modifiedById=$modifiedById, lastTestRunId=$lastTestRunId, lastTestRunName=$lastTestRunName, lastTestResultId=$lastTestResultId, lastTestResultConfiguration=$lastTestResultConfiguration, lastTestResultOutcome=$lastTestResultOutcome, lastTestResultStatus=$lastTestResultStatus, stabilityPercentage=$stabilityPercentage, layer=$layer, links=$links, labels=$labels, tags=$tags]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
@@ -307,11 +302,6 @@ class AutoTestApiResult {
     } else {
       json[r'tags'] = null;
     }
-    if (this.manualTestId != null) {
-      json[r'manualTestId'] = this.manualTestId;
-    } else {
-      json[r'manualTestId'] = null;
-    }
     return json;
   }
 
@@ -367,7 +357,6 @@ class AutoTestApiResult {
         tags: json[r'tags'] is Iterable
             ? (json[r'tags'] as Iterable).cast<String>().toList(growable: false)
             : const [],
-        manualTestId: mapValueOfType<String>(json, r'manualTestId'),
       );
     }
     return null;

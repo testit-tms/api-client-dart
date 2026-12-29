@@ -34,8 +34,6 @@ Name | Type | Description | Notes
 **links** | [**List<LinkModel>**](LinkModel.md) |  | [default to const []]
 **name** | **String** |  | 
 **autoTests** | [**List<AutoTestModel>**](AutoTestModel.md) |  | [optional] [default to const []]
-**manualTestId** | **String** |  | [optional] 
-**autoTestCases** | [**List<AutoTestCaseResult>**](AutoTestCaseResult.md) |  | [optional] [default to const []]
 **attachments** | [**List<AttachmentModel>**](AttachmentModel.md) |  | [optional] [default to const []]
 **sectionPreconditionSteps** | [**List<StepModel>**](StepModel.md) |  | [optional] [default to const []]
 **sectionPostconditionSteps** | [**List<StepModel>**](StepModel.md) |  | [optional] [default to const []]

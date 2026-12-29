@@ -836,8 +836,6 @@ class ApiClient {
           return TagsExtractionApiModel.fromJson(value);
         case 'TagsFilterApiModel':
           return TagsFilterApiModel.fromJson(value);
-        case 'TestCaseCoverageMode':
-          return TestCaseCoverageModeTypeTransformer().decode(value);
         case 'TestPlanApiResult':
           return TestPlanApiResult.fromJson(value);
         case 'TestPlanChangeModel':
@@ -1056,8 +1054,6 @@ class ApiClient {
           return TestStatusShortApiResult.fromJson(value);
         case 'TestStatusType':
           return TestStatusTypeTypeTransformer().decode(value);
-        case 'TestStrategy':
-          return TestStrategyTypeTransformer().decode(value);
         case 'TestSuiteApiResult':
           return TestSuiteApiResult.fromJson(value);
         case 'TestSuiteChangeViewModel':

@@ -11,6 +11,7 @@
 | 5.6     | 1.4.0-TMS-5.6           |
 | 5.7     | 1.5.4-TMS-5.7           |
 | 5.8     | 1.6.0-TMS-5.8           |
+| 6.0     | 1.6.2-TMS-6.0           |
 | Cloud   | 1.5.4 +                 | 
 
 1. For current versions, see the releases tab. 
@@ -80,7 +81,6 @@ All URIs are relative to *http://localhost*
 
 Class | Method | HTTP request | Description
 ------------ | ------------- | ------------- | -------------
-*AIServicesAPIApi* | [**apiV2ExternalServicesIdAiModelsPost**](doc//AIServicesAPIApi.md#apiv2externalservicesidaimodelspost) | **POST** /api/v2/external-services/{id}/ai/models | Ask for models with inquiry filter, cached
 *AttachmentsApi* | [**apiV2AttachmentsIdDelete**](doc//AttachmentsApi.md#apiv2attachmentsiddelete) | **DELETE** /api/v2/attachments/{id} | Delete attachment file
 *AttachmentsApi* | [**apiV2AttachmentsIdGet**](doc//AttachmentsApi.md#apiv2attachmentsidget) | **GET** /api/v2/attachments/{id} | Download attachment file
 *AttachmentsApi* | [**apiV2AttachmentsIdMetadataGet**](doc//AttachmentsApi.md#apiv2attachmentsidmetadataget) | **GET** /api/v2/attachments/{id}/metadata | Get attachment metadata
@@ -106,7 +106,6 @@ Class | Method | HTTP request | Description
 *AutoTestsApi* | [**linkAutoTestToWorkItem**](doc//AutoTestsApi.md#linkautotesttoworkitem) | **POST** /api/v2/autoTests/{id}/workItems | Link autotest with work items
 *AutoTestsApi* | [**updateAutoTest**](doc//AutoTestsApi.md#updateautotest) | **PUT** /api/v2/autoTests | Update autotest
 *AutoTestsApi* | [**updateMultiple**](doc//AutoTestsApi.md#updatemultiple) | **PUT** /api/v2/autoTests/bulk | Update multiple autotests
-*AutoTestsProjectApi* | [**apiV2ProjectsProjectIdAutoTestsImportPost**](doc//AutoTestsProjectApi.md#apiv2projectsprojectidautotestsimportpost) | **POST** /api/v2/projects/{projectId}/auto-tests/import | Schedules import of auto tests JUnit XML report.
 *BackgroundJobsApi* | [**apiV2BackgroundJobsCompletedDelete**](doc//BackgroundJobsApi.md#apiv2backgroundjobscompleteddelete) | **DELETE** /api/v2/backgroundJobs/completed | Delete all completed background jobs
 *BackgroundJobsApi* | [**apiV2BackgroundJobsGet**](doc//BackgroundJobsApi.md#apiv2backgroundjobsget) | **GET** /api/v2/backgroundJobs | 
 *BackgroundJobsApi* | [**apiV2BackgroundJobsIdCancelPost**](doc//BackgroundJobsApi.md#apiv2backgroundjobsidcancelpost) | **POST** /api/v2/backgroundJobs/{id}/cancel | Cancel current user background job
@@ -146,21 +145,6 @@ Class | Method | HTTP request | Description
 *CustomAttributesApi* | [**apiV2CustomAttributesIdGet**](doc//CustomAttributesApi.md#apiv2customattributesidget) | **GET** /api/v2/customAttributes/{id} | Get attribute
 *CustomAttributesApi* | [**apiV2CustomAttributesSearchPost**](doc//CustomAttributesApi.md#apiv2customattributessearchpost) | **POST** /api/v2/customAttributes/search | Search for attributes
 *ExternalIssuesApi* | [**apiV2ExternalIssuesSuggestionsPost**](doc//ExternalIssuesApi.md#apiv2externalissuessuggestionspost) | **POST** /api/v2/external-issues/suggestions | Returns list of suggestions from available external issues
-*ExternalServicesApi* | [**apiV2ExternalServicesMetadataGet**](doc//ExternalServicesApi.md#apiv2externalservicesmetadataget) | **GET** /api/v2/external-services/metadata | Retrieves the metadata for all available external services
-*FailureCategoriesApi* | [**apiV2AutotestsFailureCategoriesGroupingSearchPost**](doc//FailureCategoriesApi.md#apiv2autotestsfailurecategoriesgroupingsearchpost) | **POST** /api/v2/autotests/failure-categories/grouping-search | Get failure categories with support for filtering, sorting and grouping
-*FailureCategoriesApi* | [**apiV2AutotestsFailureCategoriesIdDelete**](doc//FailureCategoriesApi.md#apiv2autotestsfailurecategoriesiddelete) | **DELETE** /api/v2/autotests/failure-categories/{id} | Delete failure category
-*FailureCategoriesApi* | [**apiV2AutotestsFailureCategoriesIdGet**](doc//FailureCategoriesApi.md#apiv2autotestsfailurecategoriesidget) | **GET** /api/v2/autotests/failure-categories/{id} | Get failure category by ID
-*FailureCategoriesApi* | [**apiV2AutotestsFailureCategoriesNameNameExistsGet**](doc//FailureCategoriesApi.md#apiv2autotestsfailurecategoriesnamenameexistsget) | **GET** /api/v2/autotests/failure-categories/name/{name}/exists | Check failure category with the specified name already exists
-*FailureCategoriesApi* | [**apiV2AutotestsFailureCategoriesPost**](doc//FailureCategoriesApi.md#apiv2autotestsfailurecategoriespost) | **POST** /api/v2/autotests/failure-categories | Create failure category
-*FailureCategoriesApi* | [**apiV2AutotestsFailureCategoriesPut**](doc//FailureCategoriesApi.md#apiv2autotestsfailurecategoriesput) | **PUT** /api/v2/autotests/failure-categories | Update failure category
-*FailureCategoriesApi* | [**apiV2AutotestsFailureCategoriesSearchPost**](doc//FailureCategoriesApi.md#apiv2autotestsfailurecategoriessearchpost) | **POST** /api/v2/autotests/failure-categories/search | 
-*FailureCategoriesApi* | [**apiV2AutotestsResultReasonsGroupingSearchPost**](doc//FailureCategoriesApi.md#apiv2autotestsresultreasonsgroupingsearchpost) | **POST** /api/v2/autotests/resultReasons/grouping-search | Get failure categories with support for filtering, sorting and grouping
-*FailureCategoriesApi* | [**apiV2AutotestsResultReasonsIdDelete**](doc//FailureCategoriesApi.md#apiv2autotestsresultreasonsiddelete) | **DELETE** /api/v2/autotests/resultReasons/{id} | Delete failure category
-*FailureCategoriesApi* | [**apiV2AutotestsResultReasonsIdGet**](doc//FailureCategoriesApi.md#apiv2autotestsresultreasonsidget) | **GET** /api/v2/autotests/resultReasons/{id} | Get failure category by ID
-*FailureCategoriesApi* | [**apiV2AutotestsResultReasonsNameNameExistsGet**](doc//FailureCategoriesApi.md#apiv2autotestsresultreasonsnamenameexistsget) | **GET** /api/v2/autotests/resultReasons/name/{name}/exists | Check failure category with the specified name already exists
-*FailureCategoriesApi* | [**apiV2AutotestsResultReasonsPost**](doc//FailureCategoriesApi.md#apiv2autotestsresultreasonspost) | **POST** /api/v2/autotests/resultReasons | Create failure category
-*FailureCategoriesApi* | [**apiV2AutotestsResultReasonsPut**](doc//FailureCategoriesApi.md#apiv2autotestsresultreasonsput) | **PUT** /api/v2/autotests/resultReasons | Update failure category
-*FailureCategoriesApi* | [**apiV2AutotestsResultReasonsSearchPost**](doc//FailureCategoriesApi.md#apiv2autotestsresultreasonssearchpost) | **POST** /api/v2/autotests/resultReasons/search | 
 *NotificationsApi* | [**apiV2NotificationsCountGet**](doc//NotificationsApi.md#apiv2notificationscountget) | **GET** /api/v2/notifications/count | Get unread Notifications total in last 7 days
 *NotificationsApi* | [**apiV2NotificationsGet**](doc//NotificationsApi.md#apiv2notificationsget) | **GET** /api/v2/notifications | Get all Notifications for current User
 *NotificationsApi* | [**apiV2NotificationsIdReadPost**](doc//NotificationsApi.md#apiv2notificationsidreadpost) | **POST** /api/v2/notifications/{id}/read | Set Notification as read
@@ -192,17 +176,6 @@ Class | Method | HTTP request | Description
 *ProjectAttributesApi* | [**searchAttributesInProject**](doc//ProjectAttributesApi.md#searchattributesinproject) | **POST** /api/v2/projects/{projectId}/attributes/search | Search for attributes used in the project
 *ProjectAttributesApi* | [**updateProjectsAttribute**](doc//ProjectAttributesApi.md#updateprojectsattribute) | **PUT** /api/v2/projects/{projectId}/attributes | Edit attribute of the project
 *ProjectConfigurationsApi* | [**getConfigurationsByProjectId**](doc//ProjectConfigurationsApi.md#getconfigurationsbyprojectid) | **GET** /api/v2/projects/{projectId}/configurations | Get project configurations
-*ProjectExternalServicesApi* | [**apiV2ProjectsIdExternalServicesExternalServiceIdDelete**](doc//ProjectExternalServicesApi.md#apiv2projectsidexternalservicesexternalserviceiddelete) | **DELETE** /api/v2/projects/{id}/external-services/{externalServiceId} | Disable an external service
-*ProjectExternalServicesApi* | [**apiV2ProjectsIdExternalServicesExternalServiceIdGet**](doc//ProjectExternalServicesApi.md#apiv2projectsidexternalservicesexternalserviceidget) | **GET** /api/v2/projects/{id}/external-services/{externalServiceId} | Retrieves settings of an external service
-*ProjectExternalServicesApi* | [**apiV2ProjectsIdExternalServicesExternalServiceIdPatch**](doc//ProjectExternalServicesApi.md#apiv2projectsidexternalservicesexternalserviceidpatch) | **PATCH** /api/v2/projects/{id}/external-services/{externalServiceId} | Replaces one active external service with another
-*ProjectExternalServicesApi* | [**apiV2ProjectsIdExternalServicesExternalServiceIdPut**](doc//ProjectExternalServicesApi.md#apiv2projectsidexternalservicesexternalserviceidput) | **PUT** /api/v2/projects/{id}/external-services/{externalServiceId} | Enable an external service
-*ProjectExternalServicesApi* | [**apiV2ProjectsIdExternalServicesGet**](doc//ProjectExternalServicesApi.md#apiv2projectsidexternalservicesget) | **GET** /api/v2/projects/{id}/external-services | Retrieves information about external services, including their integration status (enabled or not)
-*ProjectExternalServicesApi* | [**apiV2ProjectsIdExternalServicesIssuesSearchPost**](doc//ProjectExternalServicesApi.md#apiv2projectsidexternalservicesissuessearchpost) | **POST** /api/v2/projects/{id}/external-services/issues/search | Searches for external issues using enabled external services in project
-*ProjectFailureCategoriesApi* | [**apiV2ProjectsProjectIdAutotestsFailureCategoriesGroupingSearchPost**](doc//ProjectFailureCategoriesApi.md#apiv2projectsprojectidautotestsfailurecategoriesgroupingsearchpost) | **POST** /api/v2/projects/{projectId}/autotests/failure-categories/grouping-search | Get failure categories with support for filtering, sorting and grouping
-*ProjectFailureCategoriesApi* | [**apiV2ProjectsProjectIdAutotestsFailureCategoriesIdDelete**](doc//ProjectFailureCategoriesApi.md#apiv2projectsprojectidautotestsfailurecategoriesiddelete) | **DELETE** /api/v2/projects/{projectId}/autotests/failure-categories/{id} | Delete failure category
-*ProjectFailureCategoriesApi* | [**apiV2ProjectsProjectIdAutotestsFailureCategoriesIdGet**](doc//ProjectFailureCategoriesApi.md#apiv2projectsprojectidautotestsfailurecategoriesidget) | **GET** /api/v2/projects/{projectId}/autotests/failure-categories/{id} | Get failure category by ID
-*ProjectFailureCategoriesApi* | [**apiV2ProjectsProjectIdAutotestsFailureCategoriesPost**](doc//ProjectFailureCategoriesApi.md#apiv2projectsprojectidautotestsfailurecategoriespost) | **POST** /api/v2/projects/{projectId}/autotests/failure-categories | Create failure category
-*ProjectFailureCategoriesApi* | [**apiV2ProjectsProjectIdAutotestsFailureCategoriesPut**](doc//ProjectFailureCategoriesApi.md#apiv2projectsprojectidautotestsfailurecategoriesput) | **PUT** /api/v2/projects/{projectId}/autotests/failure-categories | Update failure category
 *ProjectSectionsApi* | [**getSectionsByProjectId**](doc//ProjectSectionsApi.md#getsectionsbyprojectid) | **GET** /api/v2/projects/{projectId}/sections | Get project sections
 *ProjectSettingsApi* | [**apiV2ProjectsProjectIdSettingsAutotestsPost**](doc//ProjectSettingsApi.md#apiv2projectsprojectidsettingsautotestspost) | **POST** /api/v2/projects/{projectId}/settings/autotests | Set autotest project settings.
 *ProjectSettingsApi* | [**getAutotestProjectSettings**](doc//ProjectSettingsApi.md#getautotestprojectsettings) | **GET** /api/v2/projects/{projectId}/settings/autotests | Get autotest project settings.
@@ -211,11 +184,8 @@ Class | Method | HTTP request | Description
 *ProjectTestPlanAttributesApi* | [**getCustomAttributeTestPlanProjectRelations**](doc//ProjectTestPlanAttributesApi.md#getcustomattributetestplanprojectrelations) | **GET** /api/v2/projects/{projectId}/testPlans/attributes | Get project's test plan attributes
 *ProjectTestPlanAttributesApi* | [**searchTestPlanAttributesInProject**](doc//ProjectTestPlanAttributesApi.md#searchtestplanattributesinproject) | **POST** /api/v2/projects/{projectId}/testPlans/attributes/search | Search for attributes used in the project test plans
 *ProjectTestPlanAttributesApi* | [**updateCustomAttributeTestPlanProjectRelations**](doc//ProjectTestPlanAttributesApi.md#updatecustomattributetestplanprojectrelations) | **PUT** /api/v2/projects/{projectId}/testPlans/attributes | Update attribute of project's test plans
-*ProjectTestPlanTestPointsApi* | [**apiV2ProjectsProjectIdTestPlansTestPlanIdTestPointsAnalyticsPost**](doc//ProjectTestPlanTestPointsApi.md#apiv2projectsprojectidtestplanstestplanidtestpointsanalyticspost) | **POST** /api/v2/projects/{projectId}/test-plans/{testPlanId}/test-points/analytics | Get test points analytics.
 *ProjectTestPlanTestPointsApi* | [**apiV2ProjectsProjectIdTestPlansTestPlanIdTestPointsAutotestsRerunPost**](doc//ProjectTestPlanTestPointsApi.md#apiv2projectsprojectidtestplanstestplanidtestpointsautotestsrerunpost) | **POST** /api/v2/projects/{projectId}/test-plans/{testPlanId}/test-points/autotests/rerun | Rerun autotests.
 *ProjectTestPlanTestPointsApi* | [**apiV2ProjectsProjectIdTestPlansTestPlanIdTestPointsAutotestsRunPost**](doc//ProjectTestPlanTestPointsApi.md#apiv2projectsprojectidtestplanstestplanidtestpointsautotestsrunpost) | **POST** /api/v2/projects/{projectId}/test-plans/{testPlanId}/test-points/autotests/run | Run autotests.
-*ProjectTestPlanTestPointsApi* | [**apiV2ProjectsProjectIdTestPlansTestPlanIdTestPointsGroupingSearchPost**](doc//ProjectTestPlanTestPointsApi.md#apiv2projectsprojectidtestplanstestplanidtestpointsgroupingsearchpost) | **POST** /api/v2/projects/{projectId}/test-plans/{testPlanId}/test-points/grouping-search | Search test points in test plan.
-*ProjectTestPlanTestPointsApi* | [**apiV2ProjectsProjectIdTestPlansTestPlanIdTestPointsTestersPost**](doc//ProjectTestPlanTestPointsApi.md#apiv2projectsprojectidtestplanstestplanidtestpointstesterspost) | **POST** /api/v2/projects/{projectId}/test-plans/{testPlanId}/test-points/testers | Distribute test points between the users.
 *ProjectTestPlansApi* | [**apiV2ProjectsProjectIdTestPlansAnalyticsGet**](doc//ProjectTestPlansApi.md#apiv2projectsprojectidtestplansanalyticsget) | **GET** /api/v2/projects/{projectId}/testPlans/analytics | Get TestPlans analytics
 *ProjectTestPlansApi* | [**apiV2ProjectsProjectIdTestPlansDeleteBulkPost**](doc//ProjectTestPlansApi.md#apiv2projectsprojectidtestplansdeletebulkpost) | **POST** /api/v2/projects/{projectId}/testPlans/delete/bulk | Delete multiple test plans
 *ProjectTestPlansApi* | [**apiV2ProjectsProjectIdTestPlansNameExistsGet**](doc//ProjectTestPlansApi.md#apiv2projectsprojectidtestplansnameexistsget) | **GET** /api/v2/projects/{projectId}/testPlans/{name}/exists | Checks if TestPlan exists with the specified name exists for the project
@@ -318,7 +288,6 @@ Class | Method | HTTP request | Description
 *TestResultsApi* | [**downloadAttachment**](doc//TestResultsApi.md#downloadattachment) | **GET** /api/v2/testResults/{id}/attachments/{attachmentId} | Get attachment of TestResult
 *TestResultsApi* | [**getAttachment**](doc//TestResultsApi.md#getattachment) | **GET** /api/v2/testResults/{id}/attachments/{attachmentId}/info | Get Metadata of TestResult's attachment
 *TestResultsApi* | [**getAttachments**](doc//TestResultsApi.md#getattachments) | **GET** /api/v2/testResults/{id}/attachments | Get all attachments of TestResult
-*TestRunsApi* | [**apiV2TestRunsByAutoTestCasesPost**](doc//TestRunsApi.md#apiv2testrunsbyautotestcasespost) | **POST** /api/v2/testRuns/byAutoTestCases | Create TestRun filled with autotests linked to work items of type \"AutoTestCases\" selected by the filter
 *TestRunsApi* | [**apiV2TestRunsDelete**](doc//TestRunsApi.md#apiv2testrunsdelete) | **DELETE** /api/v2/testRuns | Delete multiple test runs
 *TestRunsApi* | [**apiV2TestRunsIdAutoTestsNamespacesGet**](doc//TestRunsApi.md#apiv2testrunsidautotestsnamespacesget) | **GET** /api/v2/testRuns/{id}/autoTestsNamespaces | Get autotest classes and namespaces in test run
 *TestRunsApi* | [**apiV2TestRunsIdDelete**](doc//TestRunsApi.md#apiv2testrunsiddelete) | **DELETE** /api/v2/testRuns/{id} | Delete test run
@@ -366,8 +335,6 @@ Class | Method | HTTP request | Description
 *TestSuitesApi* | [**setConfigurationsByTestSuiteId**](doc//TestSuitesApi.md#setconfigurationsbytestsuiteid) | **POST** /api/v2/testSuites/{id}/configurations | Set Configurations By TestSuite Id
 *UserRoleAssignmentsApi* | [**apiV2UsersUserIdRolesRoleIdDelete**](doc//UserRoleAssignmentsApi.md#apiv2usersuseridrolesroleiddelete) | **DELETE** /api/v2/users/{userId}/roles/{roleId} | 
 *UserRoleAssignmentsApi* | [**apiV2UsersUserIdRolesRoleIdPost**](doc//UserRoleAssignmentsApi.md#apiv2usersuseridrolesroleidpost) | **POST** /api/v2/users/{userId}/roles/{roleId} | 
-*UserStoragesApi* | [**apiV2UserStoragesResourceGet**](doc//UserStoragesApi.md#apiv2userstoragesresourceget) | **GET** /api/v2/user-storages/{resource} | 
-*UserStoragesApi* | [**apiV2UserStoragesResourcePost**](doc//UserStoragesApi.md#apiv2userstoragesresourcepost) | **POST** /api/v2/user-storages/{resource} | 
 *UsersApi* | [**apiV2UsersExistsGet**](doc//UsersApi.md#apiv2usersexistsget) | **GET** /api/v2/users/exists | 
 *UsersApi* | [**apiV2UsersPost**](doc//UsersApi.md#apiv2userspost) | **POST** /api/v2/users | 
 *UsersApi* | [**apiV2UsersUserIdDelete**](doc//UsersApi.md#apiv2usersuseriddelete) | **DELETE** /api/v2/users/{userId} | 
@@ -756,7 +723,6 @@ Class | Method | HTTP request | Description
  - [TagShortApiResult](doc//TagShortApiResult.md)
  - [TagsExtractionApiModel](doc//TagsExtractionApiModel.md)
  - [TagsFilterApiModel](doc//TagsFilterApiModel.md)
- - [TestCaseCoverageMode](doc//TestCaseCoverageMode.md)
  - [TestPlanApiResult](doc//TestPlanApiResult.md)
  - [TestPlanChangeModel](doc//TestPlanChangeModel.md)
  - [TestPlanChangedFieldsViewModel](doc//TestPlanChangedFieldsViewModel.md)
@@ -866,7 +832,6 @@ Class | Method | HTTP request | Description
  - [TestStatusModel](doc//TestStatusModel.md)
  - [TestStatusShortApiResult](doc//TestStatusShortApiResult.md)
  - [TestStatusType](doc//TestStatusType.md)
- - [TestStrategy](doc//TestStrategy.md)
  - [TestSuiteApiResult](doc//TestSuiteApiResult.md)
  - [TestSuiteChangeViewModel](doc//TestSuiteChangeViewModel.md)
  - [TestSuiteChangeViewModelChangedFieldViewModel](doc//TestSuiteChangeViewModelChangedFieldViewModel.md)

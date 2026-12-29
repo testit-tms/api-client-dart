@@ -9,7 +9,6 @@ All URIs are relative to *http://localhost*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
-[**apiV2TestRunsByAutoTestCasesPost**](TestRunsApi.md#apiv2testrunsbyautotestcasespost) | **POST** /api/v2/testRuns/byAutoTestCases | Create TestRun filled with autotests linked to work items of type \"AutoTestCases\" selected by the filter
 [**apiV2TestRunsDelete**](TestRunsApi.md#apiv2testrunsdelete) | **DELETE** /api/v2/testRuns | Delete multiple test runs
 [**apiV2TestRunsIdAutoTestsNamespacesGet**](TestRunsApi.md#apiv2testrunsidautotestsnamespacesget) | **GET** /api/v2/testRuns/{id}/autoTestsNamespaces | Get autotest classes and namespaces in test run
 [**apiV2TestRunsIdDelete**](TestRunsApi.md#apiv2testrunsiddelete) | **DELETE** /api/v2/testRuns/{id} | Delete test run
@@ -36,55 +35,6 @@ Method | HTTP request | Description
 [**stopTestRun**](TestRunsApi.md#stoptestrun) | **POST** /api/v2/testRuns/{id}/stop | Stop TestRun
 [**updateEmpty**](TestRunsApi.md#updateempty) | **PUT** /api/v2/testRuns | Update empty TestRun
 
-
-# **apiV2TestRunsByAutoTestCasesPost**
-> TestRunV2ApiResult apiV2TestRunsByAutoTestCasesPost(createTestRunAndFillByAutoTestCasesApiModel)
-
-Create TestRun filled with autotests linked to work items of type \"AutoTestCases\" selected by the filter
-
-### Example
-```dart
-import 'package:testit_api_client_dart/api.dart';
-// TODO Configure API key authorization: PrivateToken
-//defaultApiClient.getAuthentication<ApiKeyAuth>('PrivateToken').apiKey = 'YOUR_API_KEY';
-// uncomment below to setup prefix (e.g. Bearer) for API key, if needed
-//defaultApiClient.getAuthentication<ApiKeyAuth>('PrivateToken').apiKeyPrefix = 'Bearer';
-// TODO Configure API key authorization: Cookies
-//defaultApiClient.getAuthentication<ApiKeyAuth>('Cookies').apiKey = 'YOUR_API_KEY';
-// uncomment below to setup prefix (e.g. Bearer) for API key, if needed
-//defaultApiClient.getAuthentication<ApiKeyAuth>('Cookies').apiKeyPrefix = 'Bearer';
-
-final api_instance = TestRunsApi();
-final createTestRunAndFillByAutoTestCasesApiModel = CreateTestRunAndFillByAutoTestCasesApiModel(); // CreateTestRunAndFillByAutoTestCasesApiModel | Test run model with a filter for work items of type \"AutoTestCases\" and configuration IDs
-
-try {
-    final result = api_instance.apiV2TestRunsByAutoTestCasesPost(createTestRunAndFillByAutoTestCasesApiModel);
-    print(result);
-} catch (e) {
-    print('Exception when calling TestRunsApi->apiV2TestRunsByAutoTestCasesPost: $e\n');
-}
-```
-
-### Parameters
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
- **createTestRunAndFillByAutoTestCasesApiModel** | [**CreateTestRunAndFillByAutoTestCasesApiModel**](CreateTestRunAndFillByAutoTestCasesApiModel.md)| Test run model with a filter for work items of type \"AutoTestCases\" and configuration IDs | [optional] 
-
-### Return type
-
-[**TestRunV2ApiResult**](TestRunV2ApiResult.md)
-
-### Authorization
-
-[PrivateToken](../README.md#PrivateToken), [Cookies](../README.md#Cookies)
-
-### HTTP request headers
-
- - **Content-Type**: application/json
- - **Accept**: application/json
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **apiV2TestRunsDelete**
 > int apiV2TestRunsDelete(testRunSelectApiModel)

@@ -1,6 +1,6 @@
 # OpenAPI Generator configuration for Dart API client
 generatorName: dart
-inputSpec: .swagger/cloud-swagger.json
+inputSpec: .swagger/swagger_6_0_v2.json
 outputDir: ./new
 templateDir: null
 
@@ -8,7 +8,7 @@ templateDir: null
 additionalProperties:
   # Package information
   pubName: "testit_api_client_dart"
-  pubVersion: 1.6.1-TMS-6.0
+  pubVersion: 1.6.2-TMS-6.0
   pubDescription: "Auto-generated Dart API client for Test IT"
 
   

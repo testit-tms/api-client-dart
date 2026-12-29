@@ -1,3 +1,7 @@
+## 1.6.2-TMS-6.0
+
+* 6.0 TMS support (swagger_6_0_v2)
+
 ## 1.6.1-TMS-6.0
 
 * 6.0 TMS support

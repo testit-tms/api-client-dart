@@ -16,60 +16,6 @@ class TestRunsApi {
 
   final ApiClient apiClient;
 
-  /// Create TestRun filled with autotests linked to work items of type \"AutoTestCases\" selected by the filter
-  ///
-  /// Note: This method returns the HTTP [Response].
-  ///
-  /// Parameters:
-  ///
-  /// * [CreateTestRunAndFillByAutoTestCasesApiModel] createTestRunAndFillByAutoTestCasesApiModel:
-  ///   Test run model with a filter for work items of type \"AutoTestCases\" and configuration IDs
-  Future<Response> apiV2TestRunsByAutoTestCasesPostWithHttpInfo({ CreateTestRunAndFillByAutoTestCasesApiModel? createTestRunAndFillByAutoTestCasesApiModel, }) async {
-    // ignore: prefer_const_declarations
-    final path = r'/api/v2/testRuns/byAutoTestCases';
-
-    // ignore: prefer_final_locals
-    Object? postBody = createTestRunAndFillByAutoTestCasesApiModel;
-
-    final queryParams = <QueryParam>[];
-    final headerParams = <String, String>{};
-    final formParams = <String, String>{};
-
-    const contentTypes = <String>['application/json'];
-
-
-    return apiClient.invokeAPI(
-      path,
-      'POST',
-      queryParams,
-      postBody,
-      headerParams,
-      formParams,
-      contentTypes.isEmpty ? null : contentTypes.first,
-    );
-  }
-
-  /// Create TestRun filled with autotests linked to work items of type \"AutoTestCases\" selected by the filter
-  ///
-  /// Parameters:
-  ///
-  /// * [CreateTestRunAndFillByAutoTestCasesApiModel] createTestRunAndFillByAutoTestCasesApiModel:
-  ///   Test run model with a filter for work items of type \"AutoTestCases\" and configuration IDs
-  Future<TestRunV2ApiResult?> apiV2TestRunsByAutoTestCasesPost({ CreateTestRunAndFillByAutoTestCasesApiModel? createTestRunAndFillByAutoTestCasesApiModel, }) async {
-    final response = await apiV2TestRunsByAutoTestCasesPostWithHttpInfo( createTestRunAndFillByAutoTestCasesApiModel: createTestRunAndFillByAutoTestCasesApiModel, );
-    if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException(response.statusCode, await _decodeBodyBytes(response));
-    }
-    // When a remote server returns no body with a status of 204, we shall not decode it.
-    // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
-    // FormatException when trying to decode an empty string.
-    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
-      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'TestRunV2ApiResult',) as TestRunV2ApiResult;
-    
-    }
-    return null;
-  }
-
   /// Delete multiple test runs
   ///
   ///  Use case  User sets selection parameters of test runs  System search and delete collection of test runs  System returns the number of deleted test runs
